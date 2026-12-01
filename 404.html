@@ -17,7 +17,7 @@
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   <!-- CSS Personalizado -->
-  <link rel="stylesheet" href="./css/styles.css?v=7">
+  <link rel="stylesheet" href="./css/styles.css?v=15">
 </head>
 
 <body>
@@ -82,16 +82,7 @@
           <a href="categorias.html" class="nav-link px-0 text-hygolet-menu fw-bold">Categorías</a>
           <a href="carrito.html" class="nav-link px-0 text-hygolet-menu fw-bold">Carrito</a>
           <a href="contacto.html" class="nav-link px-0 text-hygolet-menu fw-bold">Contacto</a>
-          <div class="dropdown">
-            <button class="btn nav-link px-0 text-hygolet-menu fw-bold border-0 dropdown-toggle" type="button"
-              data-bs-toggle="dropdown" aria-expanded="false">
-              MXN
-            </button>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#">USD</a></li>
-              <li><a class="dropdown-item" href="#">EUR</a></li>
-            </ul>
-          </div>
+          <a href="rastrear-pedido.html" class="nav-link px-0 text-hygolet-menu fw-bold">Rastrear pedido</a>
           <a href="tel:+525556053214" class="nav-link px-0 text-hygolet-menu fw-bold"><i class="bi bi-telephone-fill me-1"></i>55 5605
             3214</a>
           <!-- Fin menuItems -->
@@ -160,6 +151,7 @@
                   href="bolsa-de-trabajo.html">
                   <i class="bi bi-briefcase-fill me-1"></i>Bolsa de trabajo
                 </a>
+                <a class="btn btn-secondary btn-sm rounded-pill" href="rastrear-pedido.html"><i class="bi bi-truck me-1"></i>Rastrear pedido</a>
               </div>
             </div>
           </div>
@@ -236,9 +228,19 @@
                 href="legales.html#devolucion">Politicas de devolucion</a>
             </div>
 
-            <p class="small text-white-50 text-center mb-0">
-              Derechos reservados Hygolet de Mexico S.A. de C.V. 2026
-            </p>
+            <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-center gap-3">
+              <p class="small text-white-50 text-center text-md-start mb-0">Derechos reservados Hygolet de Mexico S.A. de C.V. 2026</p>
+              <div class="dropdown dropup me-md-5 pe-md-3">
+                <button class="btn btn-outline-light btn-sm rounded-pill px-3 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Moneda">
+                  <i class="bi bi-currency-exchange me-1" aria-hidden="true"></i><span data-currency-label>MXN</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item active" href="#" data-currency-option>MXN</a></li>
+                  <li><a class="dropdown-item" href="#" data-currency-option>USD</a></li>
+                  <li><a class="dropdown-item" href="#" data-currency-option>EUR</a></li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -324,7 +326,7 @@
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous"></script>
 
-  <script src="./js/main.js?v=7"></script>
+  <script src="./js/main.js?v=15"></script>
 </body>
 
 </html>

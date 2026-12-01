@@ -131,4 +131,55 @@ document.addEventListener('DOMContentLoaded', function () {
       if (ok) { ok.classList.remove('d-none'); ok.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     });
   });
+
+  /* Selector de moneda del pie de pagina: solo actualiza la etiqueta (maqueta) */
+  document.querySelectorAll('[data-currency-option]').forEach(function (opt) {
+    opt.addEventListener('click', function (e) {
+      e.preventDefault();
+      var dd = opt.closest('.dropdown');
+      dd.querySelector('[data-currency-label]').textContent = opt.textContent;
+      dd.querySelectorAll('.dropdown-item').forEach(function (i) { i.classList.remove('active'); });
+      opt.classList.add('active');
+    });
+  });
+
+  /* Rastreo (maqueta): muestra el folio escrito en el titulo */
+  document.querySelectorAll('[data-track-form]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = form.querySelector('input');
+      if (!input.value.trim()) { input.focus(); return; }
+      document.querySelectorAll('[data-track-folio]').forEach(function (el) { el.textContent = input.value.trim(); });
+    });
+  });
+
+  /* Marcas: filtro por linea y busqueda por nombre (maqueta, sin backend) */
+  var brandGrid = document.querySelector('[data-brand-grid]');
+  if (brandGrid) {
+    var line = 'todas', query = '';
+    var cards = brandGrid.querySelectorAll('[data-brand]');
+    var empty = document.querySelector('[data-brand-empty]');
+    var apply = function () {
+      var visible = 0;
+      cards.forEach(function (c) {
+        var ok = (line === 'todas' || c.dataset.lines.split(' ').indexOf(line) > -1) && c.dataset.name.indexOf(query) > -1;
+        c.classList.toggle('d-none', !ok);
+        if (ok) visible += 1;
+      });
+      if (empty) empty.classList.toggle('d-none', visible > 0);
+    };
+    document.querySelectorAll('[data-brand-filter]').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        line = chip.dataset.brandFilter;
+        document.querySelectorAll('[data-brand-filter]').forEach(function (c) {
+          var on = c === chip;
+          c.classList.toggle('chip--active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        apply();
+      });
+    });
+    var search = document.querySelector('[data-brand-search]');
+    if (search) search.addEventListener('input', function () { query = search.value.trim().toLowerCase(); apply(); });
+  }
 });

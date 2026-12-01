@@ -46,9 +46,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var promotionsCarouselEl = document.getElementById('carouselPromociones');
   if (promotionsCarouselEl) {
+    /* Cambio automatico cada 6 s; se pausa al pasar el mouse o enfocar. Sin autoplay si el usuario prefiere menos movimiento. */
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     new bootstrap.Carousel(promotionsCarouselEl, {
       touch: true,
-      interval: false
+      interval: reduceMotion ? false : 6000,
+      ride: reduceMotion ? false : 'carousel',
+      pause: 'hover'
     });
 
     var promotionDots = promotionsCarouselEl.querySelectorAll('.carousel-indicators button');
