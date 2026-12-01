@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es-MX">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marcas · Hygolet</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;family=Source+Sans+3:ital,wght@0,200..900;1,200..900&amp;display=swap"
+    rel="stylesheet">
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <!-- CSS Personalizado -->
+  <link rel="stylesheet" href="./css/styles.css?v=7">
+</head>
+
+<body>
+
+  <nav class="navbar navbar-light bg-light py-3 py-md-0 border-bottom sticky-md-top">
+    <div class="container-xxl flex-column align-items-stretch gap-3">
+      <div class="d-flex d-md-none align-items-center gap-2">
+        <img height="36" src="./assets/logo_cuadrado_h.svg" alt="Hygolet">
+        <a href="index.html" class="navbar-brand ff-inter fw-semibold fs-4 mb-0">Hygolet</a>
+        <!-- Este carrito es la vista mobile del header -->
+        <!-- Backend: el numero del badge debe venir de la misma variable usada en desktop -->
+        <a href="carrito.html" class="btn ms-auto me-2 p-0 border-0 flex-shrink-0 position-relative" aria-label="Ver carrito">
+          <i class="bi bi-cart2 fs-3" aria-hidden="true"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger text-white small">3<span class="visually-hidden"> productos en el carrito</span></span>
+        </a>
+
+      </div>
+      <form class="d-md-none w-100 mt-3" action="categorias.html">
+        <div class="input-group border rounded-pill overflow-hidden search-box py-2 bg-white">
+          <span class="input-group-text bg-white border-0 ps-3">
+            <i class="bi bi-search text-secondary"></i>
+          </span>
+          <input type="search" class="form-control border-0 shadow-none flex-grow-1"
+            placeholder="Buscar productos, marcas..." aria-label="Buscar">
+        </div>
+      </form>
+
+      <div class="d-none d-md-flex align-items-center gap-2 gap-md-3 py-md-3">
+        <a href="index.html" aria-label="Hygolet, inicio"><img height="76" src="./assets/logo_hygolet.svg" alt="Hygolet"></a>
+        <form class="ms-auto d-flex align-items-center gap-3 flex-grow-1" action="categorias.html">
+          <div class="input-group border rounded-pill overflow-hidden search-box py-2 bg-white">
+            <span class="input-group-text bg-white border-0 ps-3">
+              <i class="bi bi-search text-secondary"></i>
+            </span>
+            <input type="search" class="form-control border-0 shadow-none flex-grow-1"
+              placeholder="Buscar productos, marcas..." aria-label="Buscar">
+          </div>
+          <!-- Este carrito es la vista desktop del header -->
+          <!-- Backend: aunque existan dos headers, el valor del badge debe salir de la misma variable compartida.-->
+          <a href="carrito.html" class="btn me-2 p-0 border-0 flex-shrink-0 position-relative" aria-label="Ver carrito">
+            <i class="bi bi-cart2 fs-3" aria-hidden="true"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger text-white small">3<span class="visually-hidden"> productos en el carrito</span></span>
+          </a>
+        </form>
+      </div>
+      <!-- Menu Opciones-->
+      <div class="d-none d-md-flex justify-content-center border-top py-3">
+        <div class="nav gap-4 gap-lg-5">
+          <!-- Backend  sugerido:
+               $menuItems = [
+                 ['label' => 'Inicio', 'href' => '/', 'icon' => 'house-door'],
+                 ['label' => 'Marcas', 'href' => '/marcas', 'icon' => 'award'],
+                 ['label' => 'Categorías', 'href' => '/categorias', 'icon' => 'grid'],
+                 ['label' => 'Carrito', 'href' => '/carrito', 'icon' => 'cart3'],
+                 ['label' => 'Contacto', 'href' => '/contacto', 'icon' => 'telephone'],
+               ];
+          -->
+          <!-- Backend: renderizar estos items con foreach($menuItems as $item) usando la misma coleccion del menu mobile -->
+          <!-- Inicio menuItems -->
+          <a href="index.html" class="nav-link px-0 text-hygolet-menu fw-bold">Inicio</a>
+          <a href="marcas.html" class="nav-link px-0 text-hygolet-menu fw-bold active" aria-current="page">Marcas</a>
+          <a href="categorias.html" class="nav-link px-0 text-hygolet-menu fw-bold">Categorías</a>
+          <a href="carrito.html" class="nav-link px-0 text-hygolet-menu fw-bold">Carrito</a>
+          <a href="contacto.html" class="nav-link px-0 text-hygolet-menu fw-bold">Contacto</a>
+          <div class="dropdown">
+            <button class="btn nav-link px-0 text-hygolet-menu fw-bold border-0 dropdown-toggle" type="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              MXN
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">USD</a></li>
+              <li><a class="dropdown-item" href="#">EUR</a></li>
+            </ul>
+          </div>
+          <a href="tel:+525556053214" class="nav-link px-0 text-hygolet-menu fw-bold"><i class="bi bi-telephone-fill me-1"></i>55 5605
+            3214</a>
+          <!-- Fin menuItems -->
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="mt-2 pb-0 mb-0">
+<div class="container-xxl"><nav aria-label="breadcrumb" class="mb-3"><ol class="breadcrumb mb-0 small">
+<li class="breadcrumb-item"><a href="index.html" class="text-decoration-none text-secondary" aria-label="Inicio"><i class="bi bi-house-fill"></i></a></li>
+<li class="breadcrumb-item active" aria-current="page">Marcas</li>
+</ol></nav>
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3"><div><h1 class="fs-3 fw-bold mb-1">Marcas</h1><p class="text-secondary mb-0">Más de 46 marcas premium para baños. Filtra por línea.</p></div>
+        <div class="d-flex gap-2"><a href="#" class="chip chip--active">Todas</a><a href="#" class="chip">Residencial</a><a href="#" class="chip">Institucional</a></div></div>
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3"><div class="col"><a href="categorias.html" class="brand-card d-block p-3 text-decoration-none text-reset h-100"><div class="brand-logo d-flex align-items-center justify-content-center mb-3">TOTO</div><h2 class="h6 fw-bold mb-2">Toto</h2><div class="d-flex flex-wrap gap-1"><span class="line-badge line-badge--res">Residencial</span><span class="line-badge line-badge--inst">Institucional</span></div></a></div><div class="col"><a href="categorias.html" class="brand-card d-block p-3 text-decoration-none text-reset h-100"><div class="brand-logo d-flex align-items-center justify-content-center mb-3">KOALA</div><h2 class="h6 fw-bold mb-2">Koala</h2><div class="d-flex flex-wrap gap-1"><span class="line-badge line-badge--res">Residencial</span><span class="line-badge line-badge--inst">Institucional</span></div></a></div><div class="col"><a href="categorias.html" class="brand-card d-block p-3 text-decoration-none text-reset h-100"><div class="brand-logo d-flex align-items-center justify-content-center mb-3">VELTIA</div><h2 class="h6 fw-bold mb-2">Veltia</h2><div class="d-flex flex-wrap gap-1"><span class="line-badge line-badge--res">Residencial</span></div></a></div><div class="col"><a href="categorias.html" class="brand-card d-block p-3 text-decoration-none text-reset h-100"><div class="brand-logo d-flex align-items-center justify-content-center mb-3">HELVEX</div><h2 class="h6 fw-bold mb-2">Helvex</h2><div class="d-flex flex-wrap gap-1"><span class="line-badge line-badge--res">Residencial</span><span class="line-badge line-badge--inst">Institucional</span></div></a></div><div class="col"><a href="categorias.html" class="brand-card d-block p-3 text-decoration-none text-reset h-100"><div class="brand-logo d-flex align-items-center justify-content-center mb-3">HYGOLET</div><h2 class="h6 fw-bold mb-2">Hygolet</h2><div class="d-flex flex-wrap gap-1"><span class="line-badge line-badge--res">Residencial</span><span class="line-badge line-badge--inst">Institucional</span></div></a></div><div class="col"><a href="categorias.html" class="brand-card d-block p-3 text-decoration-none text-reset h-100"><div class="brand-logo d-flex align-items-center justify-content-center mb-3">BOBRICK</div><h2 class="h6 fw-bold mb-2">Bobrick</h2><div class="d-flex flex-wrap gap-1"><span class="line-badge line-badge--inst">Institucional</span></div></a></div><div class="col"><a href="categorias.html" class="brand-card d-block p-3 text-decoration-none text-reset h-100"><div class="brand-logo d-flex align-items-center justify-content-center mb-3">SANIFLO</div><h2 class="h6 fw-bold mb-2">Saniflo</h2><div class="d-flex flex-wrap gap-1"><span class="line-badge line-badge--res">Residencial</span><span class="line-badge line-badge--inst">Institucional</span></div></a></div><div class="col"><a href="categorias.html" class="brand-card d-block p-3 text-decoration-none text-reset h-100"><div class="brand-logo d-flex align-items-center justify-content-center mb-3">DOLPHIN</div><h2 class="h6 fw-bold mb-2">Dolphin</h2><div class="d-flex flex-wrap gap-1"><span class="line-badge line-badge--inst">Institucional</span></div></a></div></div></div>
+    <footer class="mt-5 pt-4 pb-5 border-top text-white" style="background-color: #3F3F3F;">
+      <div class="container-xxl">
+        <div class="row g-4">
+          <div class="col-12 col-lg-5">
+            <h2 class="h5 fw-bold mb-3 text-white">Atencion y showroom</h2>
+            <div class="d-flex flex-column gap-3">
+              <address class="mb-0 text-white-50 small lh-lg">
+                <span class="d-block fw-semibold text-white"><i
+                    class="bi bi-building-fill me-2 text-danger"></i>Corporativo
+                  CDMX</span>
+                Hygolet de México, S.A. de C.V.<br>
+                Av. Emiliano Zapata 452, Santa Cruz Atoyac, Benito Juarez, 03310
+              </address>
+              <address class="mb-0 text-white-50 small lh-lg">
+                <span class="d-block fw-semibold text-white"><i class="bi bi-bag-fill me-2 text-danger"></i>Showroom
+                  Muebles
+                  para Baño by Hygolet</span>
+                Av. Cuauhtemoc 1245, Santa Cruz Atoyac, Benito Juarez, 03310
+              </address>
+              <address class="mb-0 text-white-50 small lh-lg">
+                <a class="d-inline-flex align-items-center gap-2 text-decoration-none text-white fw-semibold"
+                  href="tel:+525556053214">
+                  <i class="bi bi-telephone-fill text-danger"></i>(55) 5605-3214
+                </a><br>
+                <a class="d-inline-flex align-items-center gap-2 text-decoration-none text-white fw-semibold"
+                  href="mailto:ventas@hygolet.com.mx">
+                  <i class="bi bi-envelope-fill text-danger"></i>ventas@hygolet.com.mx
+                </a>
+              </address>
+              <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center p-0"
+                  href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                  style="width: 48px; height: 48px;">
+                  <i class="bi bi-whatsapp fs-5"></i>
+                </a>
+                <a class="btn btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center p-0"
+                  href="#" aria-label="Instagram" style="width: 48px; height: 48px;">
+                  <i class="bi bi-instagram fs-5"></i>
+                </a>
+                <a class="btn btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center p-0"
+                  href="#" aria-label="Pinterest" style="width: 48px; height: 48px;">
+                  <i class="bi bi-pinterest fs-5"></i>
+                </a>
+                <a class="btn btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center p-0"
+                  href="#" aria-label="LinkedIn" style="width: 48px; height: 48px;">
+                  <i class="bi bi-linkedin fs-5"></i>
+                </a>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-secondary btn-sm rounded-pill" href="contacto.html#faq">
+                  <i class="bi bi-question-circle me-1"></i>Preguntas frecuentes
+                </a>
+                <a class="btn btn-warning btn-sm rounded-pill fw-semibold"
+                  href="bolsa-de-trabajo.html">
+                  <i class="bi bi-briefcase-fill me-1"></i>Bolsa de trabajo
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <h2 class="h6 fw-bold mb-3 text-white">Sucursales</h2>
+            <div class="d-flex flex-column gap-3">
+              <address class="mb-0 text-white-50 small lh-lg">
+                <span class="d-block fw-semibold text-white">Queretaro</span>
+                <a class="text-decoration-none text-white"
+                  href="mailto:queretaro@hygolet.mx">queretaro@hygolet.mx</a><br>
+                <a href="https://wa.me/525649833158?text=Hola%20Hygienicos,%20requiero%20asistencia"
+                  class="text-decoration-none text-white" target="_blank" rel="noopener noreferrer">
+                  <i class="bi bi-whatsapp me-1"></i>56 4983 3158
+                </a>
+              </address>
+              <address class="mb-0 text-white-50 small lh-lg">
+                <span class="d-block fw-semibold text-white">Celaya</span>
+                <a class="text-decoration-none text-white" href="mailto:celaya@hygolet.mx">celaya@hygolet.mx</a><br>
+                <a href="https://wa.me/525649833158?text=Hola%20Hygienicos,%20requiero%20asistencia"
+                  class="text-decoration-none text-white" target="_blank" rel="noopener noreferrer">
+                  <i class="bi bi-whatsapp me-1"></i>56 4983 3158
+                </a>
+              </address>
+              <address class="mb-0 text-white-50 small lh-lg">
+                <span class="d-block fw-semibold text-white">Puebla</span>
+                <a class="text-decoration-none text-white" href="mailto:puebla@hygolet.mx">puebla@hygolet.mx</a><br>
+                <a class="text-decoration-none text-white" href="tel:+522222696237">Tel: 2222 6962 37</a>
+              </address>
+              <address class="mb-0 text-white-50 small lh-lg">
+                <span class="d-block fw-semibold text-white">Tlaxcala</span>
+                <a class="text-decoration-none text-white" href="mailto:tlaxcala@hygolet.mx">tlaxcala@hygolet.mx</a><br>
+                <a class="text-decoration-none text-white" href="tel:+522464627326">Tel: 2464 6273 26</a>
+              </address>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="d-flex flex-column gap-3">
+              <address class="mb-0 text-white-50 small lh-lg">
+                <span class="d-block fw-semibold text-white">Jalisco</span>
+                <a class="text-decoration-none text-white" href="mailto:jalisco@hygolet.mx">jalisco@hygolet.mx</a>
+              </address>
+              <address class="mb-0 text-white-50 small lh-lg">
+                <span class="d-block fw-semibold text-white">Monterrey</span>
+                <a class="text-decoration-none text-white" href="mailto:monterrey@hygolet.mx">monterrey@hygolet.mx</a>
+              </address>
+              <address class="mb-0 text-white-50 small lh-lg">
+                <span class="d-block fw-semibold text-white">Cancun</span>
+                <a class="text-decoration-none text-white" href="mailto:cancun@hygolet.mx">cancun@hygolet.mx</a>
+              </address>
+              <address class="mb-0 text-white-50 small lh-lg">
+                <span class="d-block fw-semibold text-white">San Luis Potosi</span>
+                <a class="text-decoration-none text-white" href="mailto:slp@hygolet.mx">sanluispotosi@hygolet.mx</a>
+              </address>
+            </div>
+          </div>
+        </div>
+        <div class="row mt-4 pt-3 border-top">
+          <div class="col-12">
+            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-2">
+              <span class="badge rounded-pill text-bg-light text-dark px-3 py-2">USD: 17.25 MXN</span>
+              <span class="badge rounded-pill text-bg-light text-dark px-3 py-2">EUR: 20.40 MXN</span>
+            </div>
+            <p class="small text-white-50 text-center lh-lg mb-3">
+              Precios calculados según el tipo de cambio diario de <span class="fw-bolder">BANORTE</span>.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+              <a class="badge rounded-pill text-bg-secondary text-decoration-none px-3 py-2"
+                href="legales.html#privacidad">Politicas de privacidad</a>
+              <a class="badge rounded-pill text-bg-secondary text-decoration-none px-3 py-2"
+                href="legales.html#venta">Politicas de venta</a>
+              <a class="badge rounded-pill text-bg-secondary text-decoration-none px-3 py-2"
+                href="legales.html#entrega">Politicas de entrega</a>
+              <a class="badge rounded-pill text-bg-secondary text-decoration-none px-3 py-2"
+                href="legales.html#devolucion">Politicas de devolucion</a>
+            </div>
+
+            <p class="small text-white-50 text-center mb-0">
+              Derechos reservados Hygolet de Mexico S.A. de C.V. 2026
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <nav aria-label="Navegación principal" class="bottom-nav navbar fixed-bottom d-md-none bg-white border-top rounded-top-5 shadow-lg px-2 py-2">
+    <div class="container-fluid px-0">
+      <div class="row row-cols-5 w-100 g-0 text-center">
+        <!-- Backend: reutilizar la misma coleccion $menuItems del menu escritorio -->
+        <!-- Mobile sugerido con PHP:
+             foreach ($menuItems as $item) {
+               <div class="col">
+                 <a href="<?= $item['href'] ?>" class="nav-link d-flex flex-column align-items-center gap-1 small text-secondary">
+                   <i class="bi bi-<?= $item['icon'] ?> fs-6" aria-hidden="true"></i>
+                   <span><?= $item['label'] ?></span>
+                 </a>
+               </div>
+             }
+        -->
+        <!-- Inicio menuItems -->
+        <div class="col">
+          <a href="index.html" class="nav-link d-flex flex-column align-items-center gap-1 small text-secondary">
+            <i class="bi bi-house-door fs-6" aria-hidden="true"></i>
+            <span>Inicio</span>
+          </a>
+        </div>
+        <div class="col">
+          <a href="marcas.html" class="nav-link d-flex flex-column align-items-center gap-1 small text-secondary active" aria-current="page">
+            <i class="bi bi-award fs-6" aria-hidden="true"></i>
+            <span>Marcas</span>
+          </a>
+        </div>
+        <div class="col">
+          <a href="categorias.html" class="nav-link d-flex flex-column align-items-center gap-1 small text-secondary">
+            <i class="bi bi-grid fs-6" aria-hidden="true"></i>
+            <span>Categorías</span>
+          </a>
+        </div>
+        <div class="col">
+          <a href="carrito.html" class="nav-link d-flex flex-column align-items-center gap-1 small text-secondary">
+            <i class="bi bi-cart3 fs-6" aria-hidden="true"></i>
+            <span>Carrito</span>
+          </a>
+        </div>
+        <div class="col">
+          <a href="contacto.html" class="nav-link d-flex flex-column align-items-center gap-1 small text-secondary">
+            <i class="bi bi-telephone fs-6" aria-hidden="true"></i>
+            <span>Contacto</span>
+          </a>
+        </div>
+        <!-- Fin menuItems -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- Boton flotante WhatsApp: el modal solo abre con clic -->
+  <button type="button" class="wa-float" data-bs-toggle="modal" data-bs-target="#modalWhatsapp" aria-label="Contactar por WhatsApp">
+    <i class="bi bi-whatsapp" aria-hidden="true"></i>
+  </button>
+  <div class="modal fade" id="modalWhatsapp" tabindex="-1" aria-labelledby="modalWhatsappTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0" style="border-radius: 12px;">
+        <div class="modal-header border-0 pb-0">
+          <h2 class="modal-title h5 fw-bold" id="modalWhatsappTitle"><i class="bi bi-whatsapp text-success me-2"></i>¿En qué te ayudamos?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-secondary small">Elige el área y te atendemos por WhatsApp en horario laboral.</p>
+          <div class="d-grid gap-2">
+            <a class="btn btn-outline-dark text-start" href="https://wa.me/525649833158?text=Hola%20Hygolet,%20quiero%20cotizar" target="_blank" rel="noopener noreferrer"><i class="bi bi-receipt me-2"></i>Cotizar un proyecto</a>
+            <a class="btn btn-outline-dark text-start" href="https://wa.me/525649833158?text=Hola%20Hygolet,%20requiero%20asistencia" target="_blank" rel="noopener noreferrer"><i class="bi bi-headset me-2"></i>Asesoría sobre un producto</a>
+            <a class="btn btn-outline-dark text-start" href="https://wa.me/525649833158?text=Hola%20Hygolet,%20estado%20de%20mi%20pedido" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-seam me-2"></i>Estado de mi pedido</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <script src="./js/main.js?v=7"></script>
+</body>
+
+</html>

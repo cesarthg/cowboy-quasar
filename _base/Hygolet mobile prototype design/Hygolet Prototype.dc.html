@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+  <script src="./image-slot.js"></script>
+  <style>
+    body { margin: 0; background: #EDEBE7; font-family: 'Public Sans', sans-serif; }
+    * { box-sizing: border-box; }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+</helmet>
+
+<div style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 40px 16px 60px; font-family: 'Public Sans', sans-serif;">
+  <div style="text-align: center;">
+    <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; color: #404041; letter-spacing: 0.2px;">Hygolet — Prototipo móvil</div>
+    <div style="font-size: 13px; color: #8a8a8c; margin-top: 2px;">E-commerce B2B/B2C · accesorios y muebles de baño premium</div>
+  </div>
+
+  <div style="display: flex; gap: 8px;">
+    <button onClick="{{ setDeviceMobile }}" style="padding: 7px 16px; border-radius: 999px; border: 1.5px solid {{ deviceMobileBorder }}; background: {{ deviceMobileBg }}; color: {{ deviceMobileColor }}; font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 12px; cursor: pointer;">Vista móvil</button>
+    <button onClick="{{ setDeviceDesktop }}" style="padding: 7px 16px; border-radius: 999px; border: 1.5px solid {{ deviceDesktopBorder }}; background: {{ deviceDesktopBg }}; color: {{ deviceDesktopColor }}; font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 12px; cursor: pointer;">Vista escritorio (≥992px)</button>
+  </div>
+
+  <sc-if value="{{ isMobileView }}" hint-placeholder-val="{{ true }}">
+  <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+    <div style="height: 100%; display: flex; flex-direction: column; background: #FAF9F7; position: relative;">
+
+      <div style="flex: 1; overflow-y: auto; padding-top: 58px; padding-bottom: 96px;">
+
+        <div style="position: sticky; top: 0; z-index: 15; background: #FAF9F7; padding-bottom: 10px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 18px 12px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div style="width: 30px; height: 30px; border-radius: 8px; background: #E30613; display: flex; align-items: center; justify-content: center;">
+                <span style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 15px; color: #fff;">H</span>
+              </div>
+              <span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 17px; color: #404041;">Hygolet</span>
+            </div>
+            <div onClick="{{ openCart }}" style="position: relative; width: 36px; height: 36px; border-radius: 10px; background: #F1EFEB; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+              <span style="font-size: 15px; color: #404041; font-weight: 600;">🛒</span>
+              <sc-if value="{{ hasCartItems }}" hint-placeholder-val="{{ false }}">
+                <div style="position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; padding: 0 3px; border-radius: 9px; background: #E30613; color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{ cartCount }}</div>
+              </sc-if>
+            </div>
+          </div>
+          <div style="padding: 0 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #ECEAE5; border-radius: 10px; padding: 9px 12px;">
+              <span style="font-size: 13px; color: #8a8a8c;">🔍</span>
+              <input value="{{ searchQuery }}" onChange="{{ onSearchChange }}" onKeyDown="{{ onSearchKeyDown }}" placeholder="Buscar productos, marcas…" style="flex: 1; border: none; outline: none; background: transparent; font-size: 13px; font-family: 'Public Sans', sans-serif; color: #404041;"/>
+              <sc-if value="{{ hasSearchQuery }}" hint-placeholder-val="{{ false }}">
+                <span onClick="{{ clearSearch }}" style="font-size: 14px; color: #b3b1ac; cursor: pointer; padding: 0 2px;">×</span>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+
+        <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="display: flex; gap: 8px; padding: 0 18px 16px;">
+              <button onClick="{{ setModeResidencial }}" style="flex: 1; padding: 9px 0; border-radius: 999px; border: 1.5px solid {{ residencialBorder }}; background: {{ residencialBg }}; color: {{ residencialColor }}; font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 12.5px; cursor: pointer;">Residencial</button>
+              <button onClick="{{ setModeInstitucional }}" style="flex: 1; padding: 9px 0; border-radius: 999px; border: 1.5px solid {{ institucionalBorder }}; background: {{ institucionalBg }}; color: {{ institucionalColor }}; font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 12.5px; cursor: pointer;">Institucional</button>
+            </div>
+
+            <div style="margin: 0 18px 20px; border-radius: 20px; overflow: hidden; position: relative; height: 220px;">
+              <image-slot id="home-hero" shape="rect" placeholder="Foto de baño residencial/institucional"></image-slot>
+              <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%); pointer-events: none;"></div>
+              <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px; pointer-events: none;">
+                <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 21px; color: #fff; line-height: 1.2;">{{ heroTitle }}</div>
+                <div style="font-size: 13px; color: rgba(255,255,255,0.85); margin-top: 6px; line-height: 1.4;">{{ heroSubtitle }}</div>
+              </div>
+            </div>
+            <div style="margin: -8px 18px 22px;">
+              <button onClick="{{ goCategories }}" style="width: 100%; padding: 13px 0; border-radius: 12px; border: none; background: #E30613; color: #fff; font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer;">{{ heroCta }}</button>
+            </div>
+
+            <div style="padding: 0 18px 10px;">
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; color: #404041;">Categorías populares</div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 18px 22px;">
+              <sc-for list="{{ homeCategories }}" as="cat" hint-placeholder-count="8">
+                <div onClick="{{ cat.select }}" style="background: #fff; border: 1px solid #ECEAE5; border-radius: 14px; padding: 14px 12px; cursor: pointer;">
+                  <div style="width: 26px; height: 26px; border-radius: 7px; background: rgba(227,6,19,0.08);"></div>
+                  <div style="margin-top: 10px; font-size: 12.5px; font-weight: 600; color: #404041;">{{ cat.name }}</div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 18px 10px;">
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; color: #404041;">Marcas destacadas</div>
+              <div onClick="{{ goBrands }}" style="font-size: 12px; font-weight: 700; color: #E30613; cursor: pointer;">Ver todas</div>
+            </div>
+            <div style="display: flex; gap: 10px; overflow-x: auto; padding: 0 18px 24px;">
+              <sc-for list="{{ homeBrandsPreview }}" as="b" hint-placeholder-count="6">
+                <div style="flex: 0 0 auto; width: 92px; height: 56px; background: #fff; border: 1px solid #ECEAE5; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                  <span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 12.5px; color: #404041;">{{ b.name }}</span>
+                </div>
+              </sc-for>
+            </div>
+
+            <div onClick="{{ goContact }}" style="margin: 0 18px 24px; background: #404041; border-radius: 16px; padding: 18px; cursor: pointer;">
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14.5px; color: #fff;">Catálogos descargables</div>
+              <div style="font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 4px; line-height: 1.4;">Fichas técnicas, catálogo residencial y lista de precios para distribuidores.</div>
+              <div style="margin-top: 10px; font-size: 12px; font-weight: 700; color: #fff;">Ver catálogos →</div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isBrands }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="padding: 0 18px 12px;">
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 19px; color: #404041;">Marcas</div>
+              <div style="font-size: 12.5px; color: #8a8a8c; margin-top: 3px;">46+ marcas líder en accesorios y muebles de baño</div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 4px 18px 20px;">
+              <sc-for list="{{ brandsFull }}" as="b" hint-placeholder-count="12">
+                <div style="background: #fff; border: 1px solid #ECEAE5; border-radius: 14px; padding: 14px 12px;">
+                  <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: #404041;">{{ b.name }}</div>
+                  <div style="display: inline-block; margin-top: 8px; padding: 3px 8px; border-radius: 999px; background: {{ b.tagBg }}; color: {{ b.tagColor }}; font-size: 10.5px; font-weight: 700;">{{ b.tag }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin: 0 18px 24px; text-align: center; font-size: 12.5px; color: #8a8a8c;">+34 marcas más disponibles bajo catálogo completo</div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isCategory }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="padding: 0 18px 12px;">
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 19px; color: #404041;">Categorías</div>
+            </div>
+            <div style="display: flex; gap: 8px; overflow-x: auto; padding: 0 18px 10px;">
+              <sc-for list="{{ categoryChips }}" as="c" hint-placeholder-count="6">
+                <div onClick="{{ c.select }}" style="flex: 0 0 auto; padding: 7px 13px; border-radius: 999px; border: 1.5px solid {{ c.border }}; background: {{ c.bg }}; color: {{ c.color }}; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;">{{ c.name }}</div>
+              </sc-for>
+            </div>
+            <div style="display: flex; gap: 8px; overflow-x: auto; padding: 0 18px 10px;">
+              <sc-for list="{{ brandChips }}" as="c" hint-placeholder-count="6">
+                <div onClick="{{ c.select }}" style="flex: 0 0 auto; padding: 6px 12px; border-radius: 999px; border: 1.5px solid {{ c.border }}; background: {{ c.bg }}; color: {{ c.color }}; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;">{{ c.name }}</div>
+              </sc-for>
+            </div>
+            <div style="display: flex; gap: 8px; padding: 0 18px 16px;">
+              <sc-for list="{{ useChips }}" as="c" hint-placeholder-count="3">
+                <div onClick="{{ c.select }}" style="flex: 0 0 auto; padding: 6px 12px; border-radius: 999px; border: 1.5px solid {{ c.border }}; background: {{ c.bg }}; color: {{ c.color }}; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;">{{ c.name }}</div>
+              </sc-for>
+              <div onClick="{{ toggleAvailOnly }}" style="flex: 0 0 auto; padding: 6px 12px; border-radius: 999px; border: 1.5px solid {{ availOnlyBorder }}; background: {{ availOnlyBg }}; color: {{ availOnlyColor }}; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;">Solo disponibles</div>
+            </div>
+
+            <div style="padding: 0 18px 8px; font-size: 12px; color: #8a8a8c;">{{ resultsCountLabel }}</div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 18px 24px;">
+              <sc-for list="{{ filteredProducts }}" as="p" hint-placeholder-count="4">
+                <div style="background: #fff; border: 1px solid #ECEAE5; border-radius: 14px; overflow: hidden;">
+                  <div onClick="{{ p.open }}" style="position: relative; height: 108px; cursor: pointer;">
+                    <image-slot id="prod-{{ p.id }}" shape="rect" placeholder="Foto producto"></image-slot>
+                    <sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}">
+                      <div style="position: absolute; top: 8px; left: 8px; padding: 3px 7px; border-radius: 999px; background: {{ p.badgeBg }}; color: #fff; font-size: 9.5px; font-weight: 700;">{{ p.badgeText }}</div>
+                    </sc-if>
+                  </div>
+                  <div style="padding: 10px 10px 12px;">
+                    <div style="font-size: 10.5px; color: #8a8a8c; font-weight: 600;">{{ p.brand }}</div>
+                    <div onClick="{{ p.open }}" style="font-size: 12.5px; font-weight: 700; color: #404041; margin-top: 2px; line-height: 1.3; cursor: pointer;">{{ p.name }}</div>
+                    <div style="display: flex; align-items: baseline; gap: 6px; margin-top: 6px;">
+                      <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: #404041;">{{ p.priceFormatted }}</div>
+                      <sc-if value="{{ p.hasOldPrice }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-size: 11px; color: #b3b1ac; text-decoration: line-through;">{{ p.oldPriceFormatted }}</div>
+                      </sc-if>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-top: 5px;">
+                      <div style="width: 6px; height: 6px; border-radius: 50%; background: {{ p.availColor }};"></div>
+                      <div style="font-size: 10.5px; color: #8a8a8c;">{{ p.availText }}</div>
+                    </div>
+                    <button onClick="{{ p.quickAdd }}" style="margin-top: 8px; width: 100%; padding: 7px 0; border-radius: 8px; border: 1.5px solid #E30613; background: {{ p.addBg }}; color: {{ p.addColor }}; font-size: 11.5px; font-weight: 700; cursor: pointer;">{{ p.addLabel }}</button>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isProduct }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div onClick="{{ backFromProduct }}" style="padding: 0 18px 10px; font-size: 13px; font-weight: 700; color: #404041; cursor: pointer;">‹ Volver</div>
+            <div style="padding: 0 18px 10px;">
+              <div style="height: 200px; border-radius: 16px; overflow: hidden;">
+                <image-slot id="detail-main-{{ selectedProduct.id }}" shape="rect" placeholder="Foto principal"></image-slot>
+              </div>
+              <div style="display: flex; gap: 8px; margin-top: 8px;">
+                <div style="width: 60px; height: 60px; border-radius: 10px; overflow: hidden;">
+                  <image-slot id="detail-thumb1-{{ selectedProduct.id }}" shape="rect" placeholder="Foto 2"></image-slot>
+                </div>
+                <div style="width: 60px; height: 60px; border-radius: 10px; overflow: hidden;">
+                  <image-slot id="detail-thumb2-{{ selectedProduct.id }}" shape="rect" placeholder="Foto 3"></image-slot>
+                </div>
+              </div>
+            </div>
+            <div style="padding: 8px 18px 0;">
+              <div style="font-size: 11.5px; color: #8a8a8c; font-weight: 700;">{{ selectedProduct.brand }}</div>
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 18px; color: #404041; margin-top: 3px; line-height: 1.3;">{{ selectedProduct.name }}</div>
+              <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 8px;">
+                <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 21px; color: #404041;">{{ selectedProduct.priceFormatted }}</div>
+                <sc-if value="{{ selectedProduct.hasOldPrice }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size: 13px; color: #b3b1ac; text-decoration: line-through;">{{ selectedProduct.oldPriceFormatted }}</div>
+                </sc-if>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px; margin-top: 8px;">
+                <div style="width: 7px; height: 7px; border-radius: 50%; background: {{ selectedProduct.availColor }};"></div>
+                <div style="font-size: 12px; color: #6b6b6d; font-weight: 600;">{{ selectedProduct.availText }}</div>
+              </div>
+
+              <div style="margin-top: 14px; padding: 12px 14px; background: #F1EFEB; border-radius: 12px;">
+                <div style="font-size: 10.5px; font-weight: 700; color: #8a8a8c; text-transform: uppercase; letter-spacing: 0.4px;">Modo {{ modeLabel }}</div>
+                <div style="font-size: 13px; color: #404041; margin-top: 5px; line-height: 1.5;">{{ selectedProduct.modeDesc }}</div>
+              </div>
+
+              <div style="margin-top: 16px;">
+                <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: #404041; margin-bottom: 8px;">Ficha técnica</div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #fff; border: 1px solid #ECEAE5; border-radius: 12px;">
+                  <div style="font-size: 12.5px; font-weight: 600; color: #404041;">{{ selectedProduct.techSheetLabel }}</div>
+                  <div style="font-size: 11.5px; font-weight: 700; color: #E30613; white-space: nowrap;">↓ PDF</div>
+                </div>
+
+                <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: #404041; margin: 16px 0 8px;">Datos técnicos</div>
+                <div style="border: 1px solid #ECEAE5; border-radius: 12px; overflow: hidden;">
+                  <sc-for list="{{ selectedProduct.specRows }}" as="row" hint-placeholder-count="6">
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: {{ row.rowBg }}; border-bottom: 1px solid #ECEAE5;">
+                      <div style="font-size: 12px; color: #8a8a8c; font-weight: 600;">{{ row.label }}</div>
+                      <div style="font-size: 12.5px; color: #404041; font-weight: 700;">{{ row.value }}</div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <div style="margin-top: 20px;">
+                <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: #404041; margin-bottom: 8px;">Descripción</div>
+                <div dangerouslySetInnerHTML="{{ selectedProduct.richHtml }}" style="font-family: 'Source Sans 3', sans-serif; font-size: 13.5px; color: #404041;"></div>
+              </div>
+
+              <div style="margin-top: 20px;">
+                <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: #404041; margin-bottom: 10px;">Preguntas frecuentes</div>
+                <sc-for list="{{ selectedProduct.faqRows }}" as="fq" hint-placeholder-count="2">
+                  <div style="margin-bottom: 16px;">
+                    <div style="font-family: 'Source Sans 3', sans-serif; font-weight: 700; font-size: 13.5px; color: #404041; line-height: 1.5;">{{ fq.q }}</div>
+                    <div style="font-family: 'Source Sans 3', sans-serif; font-weight: 400; font-size: 13.5px; color: #55555a; margin-top: 4px; line-height: 1.6;">{{ fq.a }}</div>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="margin-top: 20px;">
+                <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: #404041; margin-bottom: 8px;">También te puede interesar</div>
+                <div style="display: flex; gap: 10px; overflow-x: auto;">
+                  <sc-for list="{{ relatedProducts }}" as="r" hint-placeholder-count="3">
+                    <div onClick="{{ r.open }}" style="flex: 0 0 auto; width: 120px; background: #fff; border: 1px solid #ECEAE5; border-radius: 12px; overflow: hidden; cursor: pointer;">
+                      <div style="height: 80px;"><image-slot id="rel-{{ r.id }}" shape="rect" placeholder="Foto"></image-slot></div>
+                      <div style="padding: 8px;">
+                        <div style="font-size: 11px; font-weight: 700; color: #404041; line-height: 1.3;">{{ r.name }}</div>
+                        <div style="font-size: 11.5px; font-weight: 700; color: #404041; margin-top: 4px;">{{ r.priceFormatted }}</div>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <div style="margin-top: 22px; display: flex; align-items: center; gap: 10px; padding-bottom: 8px;">
+                <div style="display: flex; align-items: center; gap: 10px; border: 1px solid #ECEAE5; border-radius: 12px; padding: 8px 12px;">
+                  <button onClick="{{ decDetailQty }}" style="width: 24px; height: 24px; border-radius: 6px; border: 1px solid #ECEAE5; background: #F7F6F5; font-weight: 700; cursor: pointer;">−</button>
+                  <span style="font-size: 13px; font-weight: 700; color: #404041; min-width: 14px; text-align: center;">{{ detailQty }}</span>
+                  <button onClick="{{ incDetailQty }}" style="width: 24px; height: 24px; border-radius: 6px; border: 1px solid #ECEAE5; background: #F7F6F5; font-weight: 700; cursor: pointer;">+</button>
+                </div>
+                <button onClick="{{ addSelectedToCart }}" style="flex: 1; padding: 13px 0; border-radius: 12px; border: none; background: {{ selectedProduct.addBg }}; color: {{ selectedProduct.addColor }}; font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer;">{{ selectedProduct.addLabel }}</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isCart }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 0 18px;">
+            <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 19px; color: #404041; margin-bottom: 14px;">Carrito</div>
+            <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ true }}">
+              <div style="text-align: center; padding: 50px 10px;">
+                <div style="font-size: 14px; color: #8a8a8c; margin-bottom: 14px;">Tu carrito está vacío.</div>
+                <button onClick="{{ goCategories }}" style="padding: 11px 20px; border-radius: 10px; border: none; background: #E30613; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;">Ver categorías</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{ hasCartItems }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <sc-for list="{{ cartDisplay }}" as="it" hint-placeholder-count="2">
+                  <div style="display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid #ECEAE5;">
+                    <div style="width: 64px; height: 64px; border-radius: 10px; overflow: hidden; flex-shrink: 0;">
+                      <image-slot id="prod-{{ it.id }}" shape="rect" placeholder="Foto"></image-slot>
+                    </div>
+                    <div style="flex: 1;">
+                      <div style="font-size: 10.5px; color: #8a8a8c; font-weight: 600;">{{ it.brand }}</div>
+                      <div style="font-size: 12.5px; font-weight: 700; color: #404041; line-height: 1.3;">{{ it.name }}</div>
+                      <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 6px;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                          <button onClick="{{ it.dec }}" style="width: 22px; height: 22px; border-radius: 6px; border: 1px solid #ECEAE5; background: #F7F6F5; font-weight: 700; cursor: pointer;">−</button>
+                          <span style="font-size: 12.5px; font-weight: 700; color: #404041;">{{ it.qty }}</span>
+                          <button onClick="{{ it.inc }}" style="width: 22px; height: 22px; border-radius: 6px; border: 1px solid #ECEAE5; background: #F7F6F5; font-weight: 700; cursor: pointer;">+</button>
+                        </div>
+                        <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 13px; color: #404041;">{{ it.lineTotalFormatted }}</div>
+                      </div>
+                    </div>
+                    <div onClick="{{ it.remove }}" style="font-size: 15px; color: #b3b1ac; cursor: pointer; padding: 0 2px;">×</div>
+                  </div>
+                </sc-for>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 0 6px;">
+                  <div style="font-size: 13px; color: #8a8a8c;">Subtotal</div>
+                  <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: #404041;">{{ cartSubtotalFormatted }}</div>
+                </div>
+                <div style="font-size: 11.5px; color: #8a8a8c; margin-bottom: 14px;">Envío e impuestos calculados al finalizar la compra.</div>
+                <button style="width: 100%; padding: 13px 0; border-radius: 12px; border: none; background: #E30613; color: #fff; font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; margin-bottom: 20px;">Continuar compra</button>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 0 18px;">
+            <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 19px; color: #404041; margin-bottom: 4px;">Contacto</div>
+            <div style="font-size: 12.5px; color: #8a8a8c; margin-bottom: 16px;">Cotizaciones, proyectos institucionales y soporte.</div>
+
+            <sc-if value="{{ contactSent }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 14px; background: #F1EFEB; border-radius: 12px; margin-bottom: 18px; font-size: 13px; color: #404041; font-weight: 600;">✓ ¡Listo! Recibimos tu solicitud, te contactaremos pronto.</div>
+            </sc-if>
+
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px;">
+              <input placeholder="Nombre completo" style="padding: 12px 14px; border-radius: 10px; border: 1px solid #ECEAE5; font-size: 13px; font-family: 'Public Sans', sans-serif;"/>
+              <input placeholder="Empresa (opcional)" style="padding: 12px 14px; border-radius: 10px; border: 1px solid #ECEAE5; font-size: 13px; font-family: 'Public Sans', sans-serif;"/>
+              <input placeholder="Correo electrónico" style="padding: 12px 14px; border-radius: 10px; border: 1px solid #ECEAE5; font-size: 13px; font-family: 'Public Sans', sans-serif;"/>
+              <input placeholder="Teléfono" style="padding: 12px 14px; border-radius: 10px; border: 1px solid #ECEAE5; font-size: 13px; font-family: 'Public Sans', sans-serif;"/>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0;">
+              <sc-for list="{{ requestTypeChips }}" as="rt" hint-placeholder-count="4">
+                <div onClick="{{ rt.select }}" style="padding: 6px 11px; border-radius: 999px; border: 1.5px solid {{ rt.border }}; background: {{ rt.bg }}; color: {{ rt.color }}; font-size: 11px; font-weight: 600; cursor: pointer;">{{ rt.name }}</div>
+              </sc-for>
+            </div>
+            <textarea placeholder="Mensaje (opcional)" style="width: 100%; height: 70px; padding: 12px 14px; border-radius: 10px; border: 1px solid #ECEAE5; font-size: 13px; font-family: 'Public Sans', sans-serif; resize: none;"></textarea>
+            <button onClick="{{ submitContact }}" style="width: 100%; margin-top: 12px; padding: 13px 0; border-radius: 12px; border: none; background: #E30613; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;">Enviar solicitud</button>
+
+            <div style="margin-top: 26px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14.5px; color: #404041;">Catálogos descargables</div>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px; margin-bottom: 20px;">
+              <sc-for list="{{ catalogs }}" as="c" hint-placeholder-count="3">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #fff; border: 1px solid #ECEAE5; border-radius: 12px;">
+                  <div style="font-size: 12.5px; font-weight: 600; color: #404041;">{{ c.name }}</div>
+                  <div style="font-size: 11.5px; font-weight: 700; color: #E30613;">↓ PDF</div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="font-size: 12px; color: #8a8a8c; line-height: 1.8; padding-bottom: 16px;">
+              ventas@hygolet.com.mx<br/>
+              +52 55 5605 3214<br/>
+              Ciudad de México, México
+            </div>
+          </div>
+        </sc-if>
+
+      </div>
+
+      <div onClick="{{ toggleWa }}" style="position: absolute; right: 14px; bottom: 108px; width: 52px; height: 52px; border-radius: 26px; background: #25D366; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.2);">
+        <span style="font-size: 10px; font-weight: 800; color: #fff;">CHAT</span>
+      </div>
+
+      <sc-if value="{{ waOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: flex-end; z-index: 30;">
+          <div style="width: 100%; background: #fff; border-radius: 20px 20px 0 0; padding: 20px 18px 30px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; color: #404041;">Chatea por WhatsApp</div>
+              <div onClick="{{ toggleWa }}" style="font-size: 16px; color: #8a8a8c; cursor: pointer;">×</div>
+            </div>
+            <div style="font-size: 12.5px; color: #6b6b6d; margin-bottom: 14px; line-height: 1.5;">Escríbenos y un asesor te ayudará con tu cotización o proyecto.</div>
+            <button style="width: 100%; padding: 12px 0; border-radius: 12px; border: none; background: #25D366; color: #fff; font-weight: 700; font-size: 13.5px; cursor: pointer;">Iniciar chat en WhatsApp</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; padding: 10px 6px 30px; background: #fff; border-top: 1px solid #ECEAE5; z-index: 20;">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+          <div onClick="{{ t.select }}" style="flex: 1; text-align: center; cursor: pointer; position: relative;">
+            <div style="font-size: 10.5px; font-weight: 700; color: {{ t.color }};">{{ t.label }}</div>
+            <sc-if value="{{ t.showBadge }}" hint-placeholder-val="{{ false }}">
+              <div style="position: absolute; top: -6px; right: 24%; min-width: 14px; height: 14px; padding: 0 3px; border-radius: 8px; background: #E30613; color: #fff; font-size: 8.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{ cartCount }}</div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </x-import>
+  </sc-if>
+
+  <sc-if value="{{ isDesktopView }}" hint-placeholder-val="{{ false }}">
+  <x-import component-from-global-scope="ChromeWindow" from="./browser-window.jsx" width="1400" height="900" url="hygolet.com.mx" hint-size="1400,900">
+    <div style="height: 100%; display: flex; flex-direction: column; background: #FAF9F7; position: relative;">
+      <div style="position: sticky; top: 0; z-index: 15; background: #fff; border-bottom: 1px solid #ECEAE5; display: flex; align-items: center; gap: 28px; padding: 0 32px; height: 68px; flex-shrink: 0;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div style="width: 32px; height: 32px; border-radius: 8px; background: #E30613; display: flex; align-items: center; justify-content: center;">
+            <span style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 16px; color: #fff;">H</span>
+          </div>
+          <span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 18px; color: #404041;">Hygolet</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 4px;">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+            <div onClick="{{ t.select }}" style="padding: 9px 15px; border-radius: 8px; cursor: pointer; position: relative; font-size: 13px; font-weight: 700; color: {{ t.color }}; font-family: 'Public Sans', sans-serif;">
+              {{ t.label }}
+              <sc-if value="{{ t.showBadge }}" hint-placeholder-val="{{ false }}">
+                <span style="position: absolute; top: 2px; right: 2px; min-width: 14px; height: 14px; padding: 0 3px; border-radius: 8px; background: #E30613; color: #fff; font-size: 8.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{ cartCount }}</span>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div style="flex: 1; max-width: 420px; display: flex; align-items: center; gap: 8px; background: #F1EFEB; border: 1px solid #ECEAE5; border-radius: 10px; padding: 9px 14px;">
+          <span style="font-size: 13px; color: #8a8a8c;">🔍</span>
+          <input value="{{ searchQuery }}" onChange="{{ onSearchChange }}" onKeyDown="{{ onSearchKeyDown }}" placeholder="Buscar productos, marcas…" style="flex: 1; border: none; outline: none; background: transparent; font-size: 13px; font-family: 'Public Sans', sans-serif; color: #404041;"/>
+          <sc-if value="{{ hasSearchQuery }}" hint-placeholder-val="{{ false }}">
+            <span onClick="{{ clearSearch }}" style="font-size: 14px; color: #b3b1ac; cursor: pointer; padding: 0 2px;">×</span>
+          </sc-if>
+        </div>
+        <div onClick="{{ openCart }}" style="position: relative; width: 40px; height: 40px; border-radius: 10px; background: #F1EFEB; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;">
+          <span style="font-size: 16px; color: #404041; font-weight: 600;">🛒</span>
+          <sc-if value="{{ hasCartItems }}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; padding: 0 3px; border-radius: 9px; background: #E30613; color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{ cartCount }}</div>
+          </sc-if>
+        </div>
+      </div>
+
+      <div style="flex: 1; overflow-y: auto;">
+        <div style="max-width: 1240px; margin: 0 auto; padding: 36px 40px 70px;">
+
+          <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+            <div>
+              <div style="display: flex; gap: 10px; margin-bottom: 24px;">
+                <button onClick="{{ setModeResidencial }}" style="padding: 11px 26px; border-radius: 999px; border: 1.5px solid {{ residencialBorder }}; background: {{ residencialBg }}; color: {{ residencialColor }}; font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 13px; cursor: pointer;">Residencial</button>
+                <button onClick="{{ setModeInstitucional }}" style="padding: 11px 26px; border-radius: 999px; border: 1.5px solid {{ institucionalBorder }}; background: {{ institucionalBg }}; color: {{ institucionalColor }}; font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 13px; cursor: pointer;">Institucional</button>
+              </div>
+
+              <div style="border-radius: 24px; overflow: hidden; position: relative; height: 380px; margin-bottom: 32px;">
+                <image-slot id="home-hero-desktop" shape="rect" placeholder="Foto de baño residencial/institucional"></image-slot>
+                <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0) 100%); pointer-events: none;"></div>
+                <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 55%; display: flex; flex-direction: column; justify-content: center; padding: 0 48px; pointer-events: none;">
+                  <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 38px; color: #fff; line-height: 1.15;">{{ heroTitle }}</div>
+                  <div style="font-size: 15px; color: rgba(255,255,255,0.88); margin-top: 12px; line-height: 1.5; max-width: 440px;">{{ heroSubtitle }}</div>
+                  <button onClick="{{ goCategories }}" style="pointer-events: auto; margin-top: 22px; width: fit-content; padding: 13px 28px; border-radius: 12px; border: none; background: #E30613; color: #fff; font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer;">{{ heroCta }}</button>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+                <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 20px; color: #404041;">Categorías populares</div>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px;">
+                <sc-for list="{{ homeCategories }}" as="cat" hint-placeholder-count="8">
+                  <div onClick="{{ cat.select }}" style="background: #fff; border: 1px solid #ECEAE5; border-radius: 14px; padding: 20px 18px; cursor: pointer;">
+                    <div style="width: 30px; height: 30px; border-radius: 8px; background: rgba(227,6,19,0.08);"></div>
+                    <div style="margin-top: 14px; font-size: 14px; font-weight: 600; color: #404041;">{{ cat.name }}</div>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+                <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 20px; color: #404041;">Marcas destacadas</div>
+                <div onClick="{{ goBrands }}" style="font-size: 13px; font-weight: 700; color: #E30613; cursor: pointer;">Ver todas</div>
+              </div>
+              <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 36px;">
+                <sc-for list="{{ homeBrandsPreview }}" as="b" hint-placeholder-count="6">
+                  <div style="width: 150px; height: 72px; background: #fff; border: 1px solid #ECEAE5; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: #404041;">{{ b.name }}</span>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div onClick="{{ goContact }}" style="background: #404041; border-radius: 18px; padding: 28px 32px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                  <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 17px; color: #fff;">Catálogos descargables</div>
+                  <div style="font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 5px; line-height: 1.5;">Fichas técnicas, catálogo residencial y lista de precios para distribuidores.</div>
+                </div>
+                <div style="font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap;">Ver catálogos →</div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isBrands }}" hint-placeholder-val="{{ false }}">
+            <div>
+              <div style="margin-bottom: 20px;">
+                <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 24px; color: #404041;">Marcas</div>
+                <div style="font-size: 13.5px; color: #8a8a8c; margin-top: 4px;">46+ marcas líder en accesorios y muebles de baño</div>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px;">
+                <sc-for list="{{ brandsFull }}" as="b" hint-placeholder-count="12">
+                  <div style="background: #fff; border: 1px solid #ECEAE5; border-radius: 14px; padding: 18px 16px;">
+                    <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; color: #404041;">{{ b.name }}</div>
+                    <div style="display: inline-block; margin-top: 10px; padding: 3px 9px; border-radius: 999px; background: {{ b.tagBg }}; color: {{ b.tagColor }}; font-size: 11px; font-weight: 700;">{{ b.tag }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="text-align: center; font-size: 13px; color: #8a8a8c;">+34 marcas más disponibles bajo catálogo completo</div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isCategory }}" hint-placeholder-val="{{ false }}">
+            <div>
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 24px; color: #404041; margin-bottom: 20px;">Categorías</div>
+
+              <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px;">
+                <sc-for list="{{ filterGroupsDesktop }}" as="g" hint-placeholder-count="5">
+                  <div style="position: relative;">
+                    <div onClick="{{ g.toggle }}" style="padding: 9px 16px; border-radius: 999px; border: 1.5px solid {{ g.border }}; background: {{ g.bg }}; color: {{ g.color }}; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 6px;">
+                      <span>{{ g.label }}</span><span style="font-size: 9px;">▾</span>
+                    </div>
+                    <sc-if value="{{ g.isOpen }}" hint-placeholder-val="{{ false }}">
+                      <div style="position: absolute; top: calc(100% + 8px); left: 0; min-width: 210px; max-height: 300px; overflow-y: auto; background: #fff; border: 1px solid #ECEAE5; border-radius: 12px; box-shadow: 0 14px 36px rgba(0,0,0,0.14); padding: 6px; z-index: 50;">
+                        <sc-for list="{{ g.options }}" as="o" hint-placeholder-count="6">
+                          <div onClick="{{ o.select }}" style="padding: 9px 12px; border-radius: 8px; font-size: 13px; font-weight: {{ o.optWeight }}; color: {{ o.optColor }}; background: {{ o.optBg }}; cursor: pointer;">{{ o.name }}</div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="font-size: 13px; color: #8a8a8c; margin-bottom: 14px;">{{ resultsCountLabel }}</div>
+              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;">
+                <sc-for list="{{ filteredProducts }}" as="p" hint-placeholder-count="8">
+                  <div style="background: #fff; border: 1px solid #ECEAE5; border-radius: 14px; overflow: hidden;">
+                    <div onClick="{{ p.open }}" style="position: relative; height: 150px; cursor: pointer;">
+                      <image-slot id="prod-d-{{ p.id }}" shape="rect" placeholder="Foto producto"></image-slot>
+                      <sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}">
+                        <div style="position: absolute; top: 10px; left: 10px; padding: 3px 8px; border-radius: 999px; background: {{ p.badgeBg }}; color: #fff; font-size: 10px; font-weight: 700;">{{ p.badgeText }}</div>
+                      </sc-if>
+                    </div>
+                    <div style="padding: 14px;">
+                      <div style="font-size: 11px; color: #8a8a8c; font-weight: 600;">{{ p.brand }}</div>
+                      <div onClick="{{ p.open }}" style="font-size: 13.5px; font-weight: 700; color: #404041; margin-top: 3px; line-height: 1.3; cursor: pointer;">{{ p.name }}</div>
+                      <div style="display: flex; align-items: baseline; gap: 7px; margin-top: 8px;">
+                        <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; color: #404041;">{{ p.priceFormatted }}</div>
+                        <sc-if value="{{ p.hasOldPrice }}" hint-placeholder-val="{{ false }}">
+                          <div style="font-size: 11.5px; color: #b3b1ac; text-decoration: line-through;">{{ p.oldPriceFormatted }}</div>
+                        </sc-if>
+                      </div>
+                      <div style="display: flex; align-items: center; gap: 5px; margin-top: 6px;">
+                        <div style="width: 6px; height: 6px; border-radius: 50%; background: {{ p.availColor }};"></div>
+                        <div style="font-size: 11px; color: #8a8a8c;">{{ p.availText }}</div>
+                      </div>
+                      <button onClick="{{ p.quickAdd }}" style="margin-top: 10px; width: 100%; padding: 8px 0; border-radius: 8px; border: 1.5px solid #E30613; background: {{ p.addBg }}; color: {{ p.addColor }}; font-size: 12px; font-weight: 700; cursor: pointer;">{{ p.addLabel }}</button>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isProduct }}" hint-placeholder-val="{{ false }}">
+            <div>
+              <div onClick="{{ backFromProduct }}" style="margin-bottom: 18px; font-size: 13px; font-weight: 700; color: #404041; cursor: pointer;">‹ Volver</div>
+              <div style="display: flex; gap: 44px; align-items: flex-start;">
+                <div style="width: 440px; flex-shrink: 0;">
+                  <div style="height: 380px; border-radius: 18px; overflow: hidden;">
+                    <image-slot id="detail-main-d-{{ selectedProduct.id }}" shape="rect" placeholder="Foto principal"></image-slot>
+                  </div>
+                  <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <div style="width: 100px; height: 100px; border-radius: 12px; overflow: hidden;">
+                      <image-slot id="detail-thumb1-d-{{ selectedProduct.id }}" shape="rect" placeholder="Foto 2"></image-slot>
+                    </div>
+                    <div style="width: 100px; height: 100px; border-radius: 12px; overflow: hidden;">
+                      <image-slot id="detail-thumb2-d-{{ selectedProduct.id }}" shape="rect" placeholder="Foto 3"></image-slot>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="flex: 1; min-width: 0;">
+                  <div style="font-size: 12.5px; color: #8a8a8c; font-weight: 700;">{{ selectedProduct.brand }}</div>
+                  <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 26px; color: #404041; margin-top: 4px; line-height: 1.25;">{{ selectedProduct.name }}</div>
+                  <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 12px;">
+                    <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 26px; color: #404041;">{{ selectedProduct.priceFormatted }}</div>
+                    <sc-if value="{{ selectedProduct.hasOldPrice }}" hint-placeholder-val="{{ false }}">
+                      <div style="font-size: 14px; color: #b3b1ac; text-decoration: line-through;">{{ selectedProduct.oldPriceFormatted }}</div>
+                    </sc-if>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 6px; margin-top: 10px;">
+                    <div style="width: 7px; height: 7px; border-radius: 50%; background: {{ selectedProduct.availColor }};"></div>
+                    <div style="font-size: 12.5px; color: #6b6b6d; font-weight: 600;">{{ selectedProduct.availText }}</div>
+                  </div>
+
+                  <div style="margin-top: 20px; display: flex; align-items: center; gap: 12px;">
+                    <div style="display: flex; align-items: center; gap: 10px; border: 1px solid #ECEAE5; border-radius: 12px; padding: 9px 14px;">
+                      <button onClick="{{ decDetailQty }}" style="width: 26px; height: 26px; border-radius: 6px; border: 1px solid #ECEAE5; background: #F7F6F5; font-weight: 700; cursor: pointer;">−</button>
+                      <span style="font-size: 13.5px; font-weight: 700; color: #404041; min-width: 16px; text-align: center;">{{ detailQty }}</span>
+                      <button onClick="{{ incDetailQty }}" style="width: 26px; height: 26px; border-radius: 6px; border: 1px solid #ECEAE5; background: #F7F6F5; font-weight: 700; cursor: pointer;">+</button>
+                    </div>
+                    <button onClick="{{ addSelectedToCart }}" style="flex: 1; max-width: 260px; padding: 13px 0; border-radius: 12px; border: none; background: {{ selectedProduct.addBg }}; color: {{ selectedProduct.addColor }}; font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer;">{{ selectedProduct.addLabel }}</button>
+                  </div>
+
+                  <div style="margin-top: 22px; padding: 14px 16px; background: #F1EFEB; border-radius: 12px;">
+                    <div style="font-size: 10.5px; font-weight: 700; color: #8a8a8c; text-transform: uppercase; letter-spacing: 0.4px;">Modo {{ modeLabel }}</div>
+                    <div style="font-size: 13.5px; color: #404041; margin-top: 6px; line-height: 1.55;">{{ selectedProduct.modeDesc }}</div>
+                  </div>
+
+                  <div style="margin-top: 24px;">
+                    <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: #404041; margin-bottom: 8px;">Ficha técnica</div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #fff; border: 1px solid #ECEAE5; border-radius: 12px;">
+                      <div style="font-size: 12.5px; font-weight: 600; color: #404041;">{{ selectedProduct.techSheetLabel }}</div>
+                      <div style="font-size: 11.5px; font-weight: 700; color: #E30613; white-space: nowrap;">↓ PDF</div>
+                    </div>
+
+                    <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: #404041; margin: 16px 0 8px;">Datos técnicos</div>
+                    <div style="border: 1px solid #ECEAE5; border-radius: 12px; overflow: hidden; max-width: 460px;">
+                      <sc-for list="{{ selectedProduct.specRows }}" as="row" hint-placeholder-count="6">
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: {{ row.rowBg }}; border-bottom: 1px solid #ECEAE5;">
+                          <div style="font-size: 12px; color: #8a8a8c; font-weight: 600;">{{ row.label }}</div>
+                          <div style="font-size: 12.5px; color: #404041; font-weight: 700;">{{ row.value }}</div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+
+                  <div style="margin-top: 24px; max-width: 620px;">
+                    <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: #404041; margin-bottom: 8px;">Descripción</div>
+                    <div dangerouslySetInnerHTML="{{ selectedProduct.richHtml }}" style="font-family: 'Source Sans 3', sans-serif; font-size: 13.5px; color: #404041;"></div>
+                  </div>
+
+                  <div style="margin-top: 24px; max-width: 620px;">
+                    <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: #404041; margin-bottom: 10px;">Preguntas frecuentes</div>
+                    <sc-for list="{{ selectedProduct.faqRows }}" as="fq" hint-placeholder-count="2">
+                      <div style="margin-bottom: 16px;">
+                        <div style="font-family: 'Source Sans 3', sans-serif; font-weight: 700; font-size: 13.5px; color: #404041; line-height: 1.5;">{{ fq.q }}</div>
+                        <div style="font-family: 'Source Sans 3', sans-serif; font-weight: 400; font-size: 13.5px; color: #55555a; margin-top: 4px; line-height: 1.6;">{{ fq.a }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top: 40px;">
+                <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: #404041; margin-bottom: 12px;">También te puede interesar</div>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+                  <sc-for list="{{ relatedProducts }}" as="r" hint-placeholder-count="4">
+                    <div onClick="{{ r.open }}" style="background: #fff; border: 1px solid #ECEAE5; border-radius: 14px; overflow: hidden; cursor: pointer;">
+                      <div style="height: 120px;"><image-slot id="rel-d-{{ r.id }}" shape="rect" placeholder="Foto"></image-slot></div>
+                      <div style="padding: 12px;">
+                        <div style="font-size: 12.5px; font-weight: 700; color: #404041; line-height: 1.3;">{{ r.name }}</div>
+                        <div style="font-size: 13px; font-weight: 700; color: #404041; margin-top: 5px;">{{ r.priceFormatted }}</div>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isCart }}" hint-placeholder-val="{{ false }}">
+            <div style="max-width: 640px; margin: 0 auto;">
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 22px; color: #404041; margin-bottom: 16px;">Carrito</div>
+              <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ true }}">
+                <div style="text-align: center; padding: 60px 10px;">
+                  <div style="font-size: 14px; color: #8a8a8c; margin-bottom: 16px;">Tu carrito está vacío.</div>
+                  <button onClick="{{ goCategories }}" style="padding: 12px 24px; border-radius: 10px; border: none; background: #E30613; color: #fff; font-weight: 700; font-size: 13.5px; cursor: pointer;">Ver categorías</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ hasCartItems }}" hint-placeholder-val="{{ false }}">
+                <div>
+                  <sc-for list="{{ cartDisplay }}" as="it" hint-placeholder-count="2">
+                    <div style="display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid #ECEAE5;">
+                      <div style="width: 76px; height: 76px; border-radius: 10px; overflow: hidden; flex-shrink: 0;">
+                        <image-slot id="prod-d-{{ it.id }}" shape="rect" placeholder="Foto"></image-slot>
+                      </div>
+                      <div style="flex: 1;">
+                        <div style="font-size: 11px; color: #8a8a8c; font-weight: 600;">{{ it.brand }}</div>
+                        <div style="font-size: 13.5px; font-weight: 700; color: #404041; line-height: 1.3;">{{ it.name }}</div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px;">
+                          <div style="display: flex; align-items: center; gap: 8px;">
+                            <button onClick="{{ it.dec }}" style="width: 24px; height: 24px; border-radius: 6px; border: 1px solid #ECEAE5; background: #F7F6F5; font-weight: 700; cursor: pointer;">−</button>
+                            <span style="font-size: 13px; font-weight: 700; color: #404041;">{{ it.qty }}</span>
+                            <button onClick="{{ it.inc }}" style="width: 24px; height: 24px; border-radius: 6px; border: 1px solid #ECEAE5; background: #F7F6F5; font-weight: 700; cursor: pointer;">+</button>
+                          </div>
+                          <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: #404041;">{{ it.lineTotalFormatted }}</div>
+                        </div>
+                      </div>
+                      <div onClick="{{ it.remove }}" style="font-size: 16px; color: #b3b1ac; cursor: pointer; padding: 0 2px;">×</div>
+                    </div>
+                  </sc-for>
+                  <div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 0 8px;">
+                    <div style="font-size: 13.5px; color: #8a8a8c;">Subtotal</div>
+                    <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 17px; color: #404041;">{{ cartSubtotalFormatted }}</div>
+                  </div>
+                  <div style="font-size: 12px; color: #8a8a8c; margin-bottom: 16px;">Envío e impuestos calculados al finalizar la compra.</div>
+                  <button style="width: 100%; padding: 14px 0; border-radius: 12px; border: none; background: #E30613; color: #fff; font-family: 'Public Sans', sans-serif; font-weight: 700; font-size: 14.5px; cursor: pointer;">Continuar compra</button>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+            <div style="max-width: 640px; margin: 0 auto;">
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 22px; color: #404041; margin-bottom: 5px;">Contacto</div>
+              <div style="font-size: 13px; color: #8a8a8c; margin-bottom: 20px;">Cotizaciones, proyectos institucionales y soporte.</div>
+
+              <sc-if value="{{ contactSent }}" hint-placeholder-val="{{ false }}">
+                <div style="padding: 15px; background: #F1EFEB; border-radius: 12px; margin-bottom: 20px; font-size: 13.5px; color: #404041; font-weight: 600;">✓ ¡Listo! Recibimos tu solicitud, te contactaremos pronto.</div>
+              </sc-if>
+
+              <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 10px;">
+                <input placeholder="Nombre completo" style="padding: 13px 15px; border-radius: 10px; border: 1px solid #ECEAE5; font-size: 13.5px; font-family: 'Public Sans', sans-serif;"/>
+                <input placeholder="Empresa (opcional)" style="padding: 13px 15px; border-radius: 10px; border: 1px solid #ECEAE5; font-size: 13.5px; font-family: 'Public Sans', sans-serif;"/>
+                <input placeholder="Correo electrónico" style="padding: 13px 15px; border-radius: 10px; border: 1px solid #ECEAE5; font-size: 13.5px; font-family: 'Public Sans', sans-serif;"/>
+                <input placeholder="Teléfono" style="padding: 13px 15px; border-radius: 10px; border: 1px solid #ECEAE5; font-size: 13.5px; font-family: 'Public Sans', sans-serif;"/>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0;">
+                <sc-for list="{{ requestTypeChips }}" as="rt" hint-placeholder-count="4">
+                  <div onClick="{{ rt.select }}" style="padding: 7px 13px; border-radius: 999px; border: 1.5px solid {{ rt.border }}; background: {{ rt.bg }}; color: {{ rt.color }}; font-size: 12px; font-weight: 600; cursor: pointer;">{{ rt.name }}</div>
+                </sc-for>
+              </div>
+              <textarea placeholder="Mensaje (opcional)" style="width: 100%; height: 84px; padding: 13px 15px; border-radius: 10px; border: 1px solid #ECEAE5; font-size: 13.5px; font-family: 'Public Sans', sans-serif; resize: none;"></textarea>
+              <button onClick="{{ submitContact }}" style="width: 100%; margin-top: 14px; padding: 14px 0; border-radius: 12px; border: none; background: #E30613; color: #fff; font-weight: 700; font-size: 14.5px; cursor: pointer;">Enviar solicitud</button>
+
+              <div style="margin-top: 30px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15.5px; color: #404041;">Catálogos descargables</div>
+              <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px; margin-bottom: 24px;">
+                <sc-for list="{{ catalogs }}" as="c" hint-placeholder-count="3">
+                  <div style="display: flex; align-items: center; justify-content: space-between; padding: 13px 15px; background: #fff; border: 1px solid #ECEAE5; border-radius: 12px;">
+                    <div style="font-size: 13px; font-weight: 600; color: #404041;">{{ c.name }}</div>
+                    <div style="font-size: 12px; font-weight: 700; color: #E30613;">↓ PDF</div>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="font-size: 12.5px; color: #8a8a8c; line-height: 1.8; padding-bottom: 20px;">
+                ventas@hygolet.com.mx<br/>
+                +52 55 5605 3214<br/>
+                Ciudad de México, México
+              </div>
+            </div>
+          </sc-if>
+
+        </div>
+      </div>
+
+      <div onClick="{{ toggleWa }}" style="position: absolute; right: 32px; bottom: 32px; width: 56px; height: 56px; border-radius: 28px; background: #25D366; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.2);">
+        <span style="font-size: 10px; font-weight: 800; color: #fff;">CHAT</span>
+      </div>
+
+      <sc-if value="{{ waOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; z-index: 30;">
+          <div style="width: 360px; background: #fff; border-radius: 16px; padding: 22px 20px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; color: #404041;">Chatea por WhatsApp</div>
+              <div onClick="{{ toggleWa }}" style="font-size: 16px; color: #8a8a8c; cursor: pointer;">×</div>
+            </div>
+            <div style="font-size: 12.5px; color: #6b6b6d; margin-bottom: 14px; line-height: 1.5;">Escríbenos y un asesor te ayudará con tu cotización o proyecto.</div>
+            <button style="width: 100%; padding: 12px 0; border-radius: 12px; border: none; background: #25D366; color: #fff; font-weight: 700; font-size: 13.5px; cursor: pointer;">Iniciar chat en WhatsApp</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </x-import>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+
+const PRODUCTS = [
+  { id: 'p1', name: 'Llave monomando para lavabo', brand: 'Grohe', category: 'Llaves', price: 2850, oldPrice: null, badge: 'novedad', avail: 'in',
+    resDesc: 'Líneas suaves y acabado cromo espejo que elevan cualquier lavabo con un solo giro.',
+    instDesc: 'Cierre cerámico de alta durabilidad, cumple NOM-008, ideal para uso de alto tráfico.',
+    material: 'Latón cromado', color: 'Cromo', dims: { alto: '18 cm', ancho: '5 cm', largo: '12 cm' },
+    richHtml: "<p style='margin:0 0 10px;line-height:1.6;'>La <strong>llave monomando Grohe</strong> combina líneas depuradas con tecnología interna de ahorro, pensada para renovar el lavabo sin renunciar a la presión de uso diario.</p><ul style='margin:0 0 10px 18px;padding:0;line-height:1.7;'><li style='margin-bottom:6px;'><strong>Cierre cerámico</strong> de 1/4 de vuelta para mayor durabilidad.</li><li style='margin-bottom:6px;'>Reduce el consumo de agua hasta <strong>30%</strong> sin perder presión.</li><li>Garantía de <strong>5 años</strong> contra defectos de fabricación.</li></ul>",
+    faqs: [
+      { q: '¿Incluye instalación?', a: 'No, la instalación se cotiza por separado con nuestros distribuidores autorizados.' },
+      { q: '¿Es compatible con lavabos de una sola perforación?', a: 'Sí, está diseñada para instalarse en lavabos de un solo orificio estándar.' },
+    ] },
+  { id: 'p2', name: 'Inodoro de doble descarga', brand: 'Toto', category: 'Inodoros', price: 6400, oldPrice: 7800, badge: 'descuento', avail: 'in',
+    resDesc: 'Diseño minimalista que transforma tu baño en un refugio de calma diaria.',
+    instDesc: 'Doble descarga 4.8/3 L, certificado WaterSense, óptimo para espacios de alto tránsito.',
+    material: 'Loza vitrificada CeFiOntect', color: 'Blanco', dims: { alto: '74 cm', ancho: '37 cm', largo: '65 cm' },
+    richHtml: "<p style='margin:0 0 10px;line-height:1.6;'>El <strong>inodoro Toto de doble descarga</strong> reduce el consumo de agua sin sacrificar potencia de arrastre, ideal tanto para el hogar como para espacios de alto tránsito.</p><ul style='margin:0 0 10px 18px;padding:0;line-height:1.7;'><li style='margin-bottom:6px;'>Doble descarga de <strong>4.8 / 3 litros</strong> según necesidad.</li><li style='margin-bottom:6px;'>Certificación <strong>WaterSense</strong> de eficiencia hídrica.</li><li>Garantía comercial de <strong>3 años</strong>.</li></ul>",
+    faqs: [
+      { q: '¿Requiere un tanque especial?', a: 'No, utiliza un tanque estándar compatible con la mayoría de instalaciones existentes.' },
+      { q: '¿Aplica para proyectos con certificación LEED?', a: 'Sí, su eficiencia hídrica contribuye a puntos de ahorro de agua en proyectos LEED.' },
+    ] },
+  { id: 'p3', name: 'Regadera de lluvia 8"', brand: 'Hansgrohe', category: 'Regaderas', price: 3200, oldPrice: null, badge: null, avail: 'soon',
+    resDesc: 'Una experiencia de spa en casa, con un flujo envolvente y silencioso.',
+    instDesc: 'Cabezal antical, flujo regulado 1.8 GPM, compatible con sistemas de ahorro de agua.',
+    material: 'Acero inoxidable', color: 'Cromo', dims: { alto: '3 cm', ancho: '20 cm', largo: '20 cm' },
+    richHtml: "<p style='margin:0 0 10px;line-height:1.6;'>La <strong>regadera de lluvia Hansgrohe</strong> recrea una experiencia de spa en casa, con un flujo envolvente y silencioso que cubre todo el cuerpo de manera uniforme.</p><ul style='margin:0 0 10px 18px;padding:0;line-height:1.7;'><li style='margin-bottom:6px;'>Flujo regulado de <strong>1.8 GPM</strong>, compatible con sistemas de ahorro.</li><li style='margin-bottom:6px;'>Tecnología antical <strong>QuickClean</strong> para mantenimiento sencillo.</li><li>Acabado inoxidable resistente a la corrosión.</li></ul>",
+    faqs: [
+      { q: '¿Necesita adaptador para instalación empotrada?', a: 'Sí, se recomienda el kit de instalación empotrada vendido por separado.' },
+      { q: '¿Cuál es la presión mínima recomendada?', a: 'Funciona de forma óptima con una presión mínima de 1.5 bar.' },
+    ] },
+  { id: 'p4', name: 'Barra de seguridad 60 cm', brand: 'Bobrick', category: 'Barras de seguridad', price: 1450, oldPrice: null, badge: null, avail: 'in',
+    resDesc: 'Discreta y resistente, pensada para acompañar con estilo cada movimiento.',
+    instDesc: 'Carga certificada 250 kg, acero inoxidable T304, cumple normativa de accesibilidad.',
+    material: 'Acero inoxidable T304', color: 'Cromo mate', dims: { alto: '6 cm', ancho: '6 cm', largo: '60 cm' },
+    richHtml: "<p style='margin:0 0 10px;line-height:1.6;'>La <strong>barra de seguridad Bobrick</strong> ofrece un punto de apoyo firme y discreto, diseñada para integrarse con estilo en baños residenciales e institucionales.</p><ul style='margin:0 0 10px 18px;padding:0;line-height:1.7;'><li style='margin-bottom:6px;'>Carga certificada de <strong>250 kg</strong>.</li><li style='margin-bottom:6px;'>Acero inoxidable <strong>T304</strong> resistente a la corrosión.</li><li>Cumple con normativa de <strong>accesibilidad</strong> vigente.</li></ul>",
+    faqs: [
+      { q: '¿Cumple con normativa de accesibilidad?', a: 'Sí, cumple con los requisitos de carga y montaje de la normativa vigente de accesibilidad.' },
+      { q: '¿Se puede instalar en tablaroca?', a: 'Se recomienda instalarla sobre un refuerzo interior; se incluye guía de anclaje para tablaroca.' },
+    ] },
+  { id: 'p5', name: 'Mingitorio sin agua', brand: 'Sloan', category: 'Mingitorios', price: 5100, oldPrice: null, badge: 'novedad', avail: 'consult',
+    resDesc: 'Innovación silenciosa que cuida el planeta sin sacrificar diseño.',
+    instDesc: 'Cero consumo de agua, cartucho reemplazable, ahorro estimado de 150,000 L/año.',
+    material: 'Loza vitrificada', color: 'Blanco', dims: { alto: '56 cm', ancho: '35 cm', largo: '32 cm' },
+    richHtml: "<p style='margin:0 0 10px;line-height:1.6;'>El <strong>mingitorio sin agua Sloan</strong> elimina por completo el uso de agua en su operación, sin comprometer la higiene ni el diseño del espacio.</p><ul style='margin:0 0 10px 18px;padding:0;line-height:1.7;'><li style='margin-bottom:6px;'><strong>Cero consumo de agua</strong> en cada uso.</li><li style='margin-bottom:6px;'>Cartucho sellante <strong>reemplazable</strong> de fácil mantenimiento.</li><li>Ahorro estimado de <strong>150,000 litros al año</strong> por unidad.</li></ul>",
+    faqs: [
+      { q: '¿Requiere mantenimiento especial?', a: 'Solo el reemplazo periódico del cartucho sellante, sin necesidad de plomería adicional.' },
+      { q: '¿Cuánta agua ahorra al año?', a: 'Se estima un ahorro de hasta 150,000 litros al año frente a un mingitorio convencional.' },
+    ] },
+  { id: 'p6', name: 'Dispensador de jabón automático', brand: 'Bobrick', category: 'Dispensadores', price: 980, oldPrice: 1150, badge: 'descuento', avail: 'in',
+    resDesc: 'Higiene sin contacto con un diseño que se integra a cualquier decoración.',
+    instDesc: 'Sensor infrarrojo, capacidad 1.1 L, batería con autonomía de 12 meses.',
+    material: 'Acero inoxidable cepillado', color: 'Acero', capacityLitros: 1.1,
+    richHtml: "<p style='margin:0 0 10px;line-height:1.6;'>El <strong>dispensador automático Bobrick</strong> ofrece higiene sin contacto, con un diseño discreto que se integra a cualquier baño residencial o institucional.</p><ul style='margin:0 0 10px 18px;padding:0;line-height:1.7;'><li style='margin-bottom:6px;'>Sensor <strong>infrarrojo</strong> de accionamiento sin contacto.</li><li style='margin-bottom:6px;'>Capacidad de <strong>1.1 litros</strong> por recarga.</li><li>Autonomía de batería de hasta <strong>12 meses</strong>.</li></ul>",
+    faqs: [
+      { q: '¿Qué tipo de batería usa?', a: 'Funciona con 4 baterías AA con una autonomía estimada de 12 meses.' },
+      { q: '¿Es compatible con jabón en gel y espuma?', a: 'Sí, admite jabón líquido y en espuma; se recomienda validar la viscosidad con su distribuidor.' },
+    ] },
+  { id: 'p7', name: 'Lavabo de sobreponer ovalado', brand: 'Duravit', category: 'Lavabos', price: 4300, oldPrice: null, badge: null, avail: 'in',
+    resDesc: 'Una pieza escultórica que se convierte en el punto focal de tu baño.',
+    instDesc: 'Cerámica reforzada, superficie antibacterial, fácil mantenimiento en espacios públicos.',
+    material: 'Cerámica reforzada c-tect', color: 'Blanco', dims: { alto: '15 cm', ancho: '38 cm', largo: '55 cm' },
+    richHtml: "<p style='margin:0 0 10px;line-height:1.6;'>El <strong>lavabo Duravit</strong> es una pieza escultórica que se convierte en el punto focal del baño, combinando forma ovalada y acabado impecable.</p><ul style='margin:0 0 10px 18px;padding:0;line-height:1.7;'><li style='margin-bottom:6px;'>Cerámica reforzada con superficie <strong>antibacterial c-tect</strong>.</li><li style='margin-bottom:6px;'>Diseño <strong>sin rebosadero</strong> para líneas más limpias.</li><li>Garantía de <strong>3 años</strong>.</li></ul>",
+    faqs: [
+      { q: '¿Incluye válvula de desagüe?', a: 'La válvula se vende por separado para permitir elegir el acabado deseado.' },
+      { q: '¿Qué grifos son compatibles?', a: 'Es compatible con cualquier llave monomando de una perforación estándar.' },
+    ] },
+  { id: 'p8', name: 'Fluxómetro sensor automático', brand: 'Sloan', category: 'Fluxómetros', price: 3650, oldPrice: null, badge: null, avail: 'soon',
+    resDesc: 'Tecnología invisible que mantiene tu espacio impecable en todo momento.',
+    instDesc: 'Sensor infrarrojo ajustable, válvula de diafragma, certificado ASSE 1037.',
+    material: 'Latón cromado', color: 'Cromo', dims: { alto: '25 cm', ancho: '7 cm', largo: '7 cm' },
+    richHtml: "<p style='margin:0 0 10px;line-height:1.6;'>El <strong>fluxómetro Sloan</strong> aporta higiene y ahorro a espacios de alto tránsito, con accionamiento automático libre de contacto.</p><ul style='margin:0 0 10px 18px;padding:0;line-height:1.7;'><li style='margin-bottom:6px;'>Sensor <strong>infrarrojo ajustable</strong> según tránsito del espacio.</li><li style='margin-bottom:6px;'>Válvula de <strong>diafragma</strong> de bajo mantenimiento.</li><li>Certificado <strong>ASSE 1037</strong>.</li></ul>",
+    faqs: [
+      { q: '¿Requiere batería o pilas?', a: 'Sí, opera con baterías de litio de larga duración, reemplazables sin cortar el suministro.' },
+      { q: '¿Cuenta con certificación ASSE?', a: 'Sí, cuenta con certificación ASSE 1037 para válvulas de descarga.' },
+    ] },
+];
+
+// Categorías cuya ficha técnica usa capacidad (L) en vez de dimensiones — p. ej. tinas, dispensadores.
+const CAPACITY_CATEGORIES = ['Dispensadores', 'Tinas'];
+
+function buildSpecRows(p) {
+  const rows = [
+    { label: 'Marca', value: p.brand },
+    { label: 'Material', value: p.material },
+  ];
+  if (CAPACITY_CATEGORIES.includes(p.category) && p.capacityLitros != null) {
+    rows.push({ label: 'Capacidad', value: p.capacityLitros + ' L' });
+  } else if (p.dims) {
+    rows.push({ label: 'Alto', value: p.dims.alto });
+    rows.push({ label: 'Ancho', value: p.dims.ancho });
+    rows.push({ label: 'Largo', value: p.dims.largo });
+  }
+  rows.push({ label: 'Color', value: p.color });
+  return rows.map((r, i) => ({ ...r, rowBg: i % 2 === 0 ? '#fff' : '#FAF9F7' }));
+}
+
+const CATEGORIES = ['Llaves', 'Regaderas', 'Inodoros', 'Lavabos', 'Mamparas', 'Accesorios', 'Secadores de manos', 'Dispensadores', 'Barras de seguridad', 'Bebederos', 'Mingitorios', 'Fluxómetros', 'Muebles para baño'];
+const HOME_CATEGORIES = ['Llaves', 'Regaderas', 'Inodoros', 'Lavabos', 'Accesorios', 'Mamparas', 'Dispensadores', 'Secadores de manos'];
+const BRANDS = [
+  { name: 'Toto', tag: 'Ambas' }, { name: 'Duravit', tag: 'Residencial' }, { name: 'Geberit', tag: 'Ambas' },
+  { name: 'Bobrick', tag: 'Institucional' }, { name: 'Sloan', tag: 'Institucional' }, { name: 'Hansgrohe', tag: 'Residencial' },
+  { name: 'Grohe', tag: 'Residencial' }, { name: 'Kohler', tag: 'Residencial' }, { name: 'Roca', tag: 'Ambas' },
+  { name: 'American Standard', tag: 'Ambas' }, { name: 'Franke', tag: 'Institucional' }, { name: 'Jaquar', tag: 'Ambas' },
+];
+const CATALOGS = ['Catálogo Residencial 2026', 'Catálogo Institucional 2026', 'Lista de precios distribuidores'];
+const REQUEST_TYPES = ['Cotización de productos', 'Proyecto institucional', 'Seguimiento a pedido', 'Otro'];
+const PRICE_RANGES = [
+  { name: 'Todos', test: () => true },
+  { name: 'Hasta $2,000', test: (price) => price <= 2000 },
+  { name: '$2,000 – $5,000', test: (price) => price > 2000 && price <= 5000 },
+  { name: 'Más de $5,000', test: (price) => price > 5000 },
+];
+
+const AVAIL = {
+  in: { text: 'Disponible', color: '#3E9B4F' },
+  soon: { text: 'Disponible en 24–48 h', color: '#D98E1E' },
+  consult: { text: 'Consulta disponibilidad', color: '#9a9a9c' },
+};
+
+function fmt(n) { return '$' + n.toLocaleString('es-MX') + ' MXN'; }
+
+class Component extends DCLogic {
+  state = {
+    screen: 'home',
+    mode: 'residencial',
+    cart: {},
+    waOpen: false,
+    filterCategory: 'Todas',
+    filterBrand: 'Todas',
+    filterUse: 'Todos',
+    availOnly: false,
+    selectedId: 'p2',
+    requestType: 'Cotización de productos',
+    contactSent: false,
+    detailQty: 1,
+    searchQuery: '',
+    deviceMode: 'mobile',
+    openFilter: null,
+    filterPrice: 'Todos',
+  };
+
+  toggleFilter = (key) => this.setState(s => ({ openFilter: s.openFilter === key ? null : key }));
+
+  go = (screen) => this.setState({ screen });
+  goCategory = (cat) => this.setState({ screen: 'category', filterCategory: cat });
+  goProduct = (id) => this.setState({ screen: 'product', selectedId: id, detailQty: 1 });
+  backFromProduct = () => this.setState({ screen: 'category' });
+
+  addToCart = (id, qty = 1) => this.setState(s => ({ cart: { ...s.cart, [id]: (s.cart[id] || 0) + qty } }));
+  changeQty = (id, delta) => this.setState(s => {
+    const next = { ...s.cart };
+    const q = (next[id] || 0) + delta;
+    if (q <= 0) delete next[id]; else next[id] = q;
+    return { cart: next };
+  });
+  removeFromCart = (id) => this.setState(s => { const next = { ...s.cart }; delete next[id]; return { cart: next }; });
+
+  renderVals() {
+    const s = this.state;
+    const mode = s.mode;
+
+    const decorate = (p) => {
+      const av = AVAIL[p.avail];
+      const modeDesc = mode === 'residencial' ? p.resDesc : p.instDesc;
+      return {
+        ...p,
+        priceFormatted: fmt(p.price),
+        hasOldPrice: !!p.oldPrice,
+        oldPriceFormatted: p.oldPrice ? fmt(p.oldPrice) : '',
+        hasBadge: !!p.badge,
+        badgeText: p.badge === 'novedad' ? 'Novedad' : (p.badge === 'descuento' ? '-' + Math.round((1 - p.price / p.oldPrice) * 100) + '%' : ''),
+        badgeBg: p.badge === 'novedad' ? '#404041' : '#E30613',
+        availText: av.text,
+        availColor: av.color,
+        modeDesc,
+        specRows: buildSpecRows(p),
+        techSheetLabel: 'Ficha técnica — ' + p.name + '.pdf',
+        richHtml: { __html: p.richHtml },
+        faqRows: p.faqs,
+        open: () => this.goProduct(p.id),
+        select: () => this.goProduct(p.id),
+        quickAdd: () => this.addToCart(p.id),
+        addLabel: s.cart[p.id] ? ('En carrito · ' + s.cart[p.id]) : '+ Agregar',
+        addBg: s.cart[p.id] ? '#E30613' : '#fff',
+        addColor: s.cart[p.id] ? '#fff' : '#E30613',
+      };
+    };
+
+    const q = s.searchQuery.trim().toLowerCase();
+    let filtered = PRODUCTS.filter(p =>
+      (s.filterCategory === 'Todas' || p.category === s.filterCategory) &&
+      (s.filterBrand === 'Todas' || p.brand === s.filterBrand) &&
+      (s.filterUse === 'Todos' || (s.filterUse === 'Residencial' ? BRANDS.find(b => b.name === p.brand)?.tag !== 'Institucional' : BRANDS.find(b => b.name === p.brand)?.tag !== 'Residencial')) &&
+      (!s.availOnly || p.avail === 'in') &&
+      PRICE_RANGES.find(r => r.name === s.filterPrice).test(p.price) &&
+      (!q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
+    );
+    const filteredProducts = filtered.map(decorate);
+
+    const selectedProductRaw = PRODUCTS.find(p => p.id === s.selectedId) || PRODUCTS[0];
+    const selectedProduct = decorate(selectedProductRaw);
+    const relatedProducts = PRODUCTS.filter(p => p.id !== selectedProductRaw.id)
+      .sort((a, b) => (a.category === selectedProductRaw.category ? -1 : 0) - (b.category === selectedProductRaw.category ? -1 : 0))
+      .slice(0, 3).map(decorate);
+
+    const cartIds = Object.keys(s.cart);
+    const cartDisplay = cartIds.map(id => {
+      const p = PRODUCTS.find(x => x.id === id);
+      const qty = s.cart[id];
+      return {
+        ...p, qty, lineTotalFormatted: fmt(p.price * qty),
+        inc: () => this.changeQty(id, 1),
+        dec: () => this.changeQty(id, -1),
+        remove: () => this.removeFromCart(id),
+      };
+    });
+    const cartCount = cartIds.reduce((a, id) => a + s.cart[id], 0);
+    const cartSubtotal = cartIds.reduce((a, id) => a + s.cart[id] * PRODUCTS.find(p => p.id === id).price, 0);
+
+    const chip = (name, active, onSelect) => ({
+      name, select: onSelect,
+      border: active ? '#E30613' : '#ECEAE5', bg: active ? '#E30613' : '#fff', color: active ? '#fff' : '#6b6b6d',
+      listColor: active ? '#E30613' : '#55555a', listWeight: active ? 700 : 500,
+      optBg: active ? 'rgba(227,6,19,0.08)' : 'transparent', optColor: active ? '#E30613' : '#404041', optWeight: active ? 700 : 500,
+    });
+
+    const categoryChips = ['Todas', ...CATEGORIES].map(c => chip(c, s.filterCategory === c, () => this.setState({ filterCategory: c })));
+    const brandChips = ['Todas', ...BRANDS.map(b => b.name)].map(b => chip(b, s.filterBrand === b, () => this.setState({ filterBrand: b })));
+    const useChips = ['Todos', 'Residencial', 'Institucional'].map(u => chip(u, s.filterUse === u, () => this.setState({ filterUse: u })));
+    const availChips = [chip('Todos', !s.availOnly, () => this.setState({ availOnly: false })), chip('Solo disponibles', s.availOnly, () => this.setState({ availOnly: true }))];
+    const priceChips = PRICE_RANGES.map(r => chip(r.name, s.filterPrice === r.name, () => this.setState({ filterPrice: r.name })));
+    const requestTypeChips = REQUEST_TYPES.map(r => chip(r, s.requestType === r, () => this.setState({ requestType: r })));
+
+    const withClose = (arr) => arr.map(c => ({ ...c, select: () => { c.select(); this.setState({ openFilter: null }); } }));
+    const filterGroupsDesktop = [
+      { key: 'category', label: s.filterCategory === 'Todas' ? 'Categoría' : s.filterCategory, activeSel: s.filterCategory !== 'Todas', isOpen: s.openFilter === 'category', toggle: () => this.toggleFilter('category'), options: withClose(categoryChips) },
+      { key: 'brand', label: s.filterBrand === 'Todas' ? 'Marca' : s.filterBrand, activeSel: s.filterBrand !== 'Todas', isOpen: s.openFilter === 'brand', toggle: () => this.toggleFilter('brand'), options: withClose(brandChips) },
+      { key: 'avail', label: s.availOnly ? 'Solo disponibles' : 'Disponibilidad', activeSel: s.availOnly, isOpen: s.openFilter === 'avail', toggle: () => this.toggleFilter('avail'), options: withClose(availChips) },
+      { key: 'price', label: s.filterPrice === 'Todos' ? 'Precio' : s.filterPrice, activeSel: s.filterPrice !== 'Todos', isOpen: s.openFilter === 'price', toggle: () => this.toggleFilter('price'), options: withClose(priceChips) },
+      { key: 'use', label: s.filterUse === 'Todos' ? 'Uso' : s.filterUse, activeSel: s.filterUse !== 'Todos', isOpen: s.openFilter === 'use', toggle: () => this.toggleFilter('use'), options: withClose(useChips) },
+    ].map(g => ({ ...g, border: g.activeSel ? '#E30613' : '#ECEAE5', bg: g.activeSel ? '#FBEAEA' : '#fff', color: g.activeSel ? '#E30613' : '#404041' }));
+
+    const tabDef = [
+      ['home', 'Inicio'], ['brands', 'Marcas'], ['category', 'Categorías'], ['cart', 'Carrito'], ['contact', 'Contacto'],
+    ];
+    const tabs = tabDef.map(([key, label]) => ({
+      label, select: () => this.setState({ screen: key }),
+      color: s.screen === key ? '#E30613' : '#9a9a9c',
+      showBadge: key === 'cart' && cartCount > 0,
+    }));
+
+    return {
+      isHome: s.screen === 'home', isBrands: s.screen === 'brands', isCategory: s.screen === 'category',
+      isProduct: s.screen === 'product', isCart: s.screen === 'cart', isContact: s.screen === 'contact',
+      mode, modeLabel: mode === 'residencial' ? 'Residencial' : 'Institucional',
+      residencialBorder: mode === 'residencial' ? '#E30613' : '#ECEAE5', residencialBg: mode === 'residencial' ? '#E30613' : '#fff', residencialColor: mode === 'residencial' ? '#fff' : '#6b6b6d',
+      institucionalBorder: mode === 'institucional' ? '#E30613' : '#ECEAE5', institucionalBg: mode === 'institucional' ? '#E30613' : '#fff', institucionalColor: mode === 'institucional' ? '#fff' : '#6b6b6d',
+      setModeResidencial: () => this.setState({ mode: 'residencial' }),
+      setModeInstitucional: () => this.setState({ mode: 'institucional' }),
+      heroTitle: mode === 'residencial' ? 'Tu baño, tu refugio.' : 'Soluciones para espacios de alto tránsito.',
+      heroSubtitle: mode === 'residencial' ? 'Accesorios y muebles premium para transformar tu espacio en casa.' : 'Especificaciones técnicas, cumplimiento normativo y soporte para tu proyecto.',
+      heroCta: mode === 'residencial' ? 'Explorar catálogo' : 'Ver fichas técnicas',
+      homeCategories: HOME_CATEGORIES.map(c => ({ name: c, select: () => this.goCategory(c) })),
+      homeBrandsPreview: BRANDS.slice(0, 8),
+      brandsFull: BRANDS.map(b => ({ ...b, tagBg: b.tag === 'Institucional' ? '#404041' : (b.tag === 'Residencial' ? '#E30613' : '#8a8a8c'), tagColor: '#fff' })),
+      categoryChips, brandChips, useChips, requestTypeChips, filterGroupsDesktop,
+      availOnlyBorder: s.availOnly ? '#E30613' : '#ECEAE5', availOnlyBg: s.availOnly ? '#E30613' : '#fff', availOnlyColor: s.availOnly ? '#fff' : '#6b6b6d',
+      toggleAvailOnly: () => this.setState({ availOnly: !s.availOnly }),
+      resultsCountLabel: filteredProducts.length + ' producto' + (filteredProducts.length === 1 ? '' : 's'),
+      filteredProducts, selectedProduct, relatedProducts,
+      cartDisplay, cartCount, hasCartItems: cartCount > 0, cartEmpty: cartCount === 0,
+      cartSubtotalFormatted: fmt(cartSubtotal),
+      tabs,
+      catalogs: CATALOGS.map(c => ({ name: c })),
+      contactSent: s.contactSent,
+      submitContact: () => this.setState({ contactSent: true }),
+      waOpen: s.waOpen, toggleWa: () => this.setState({ waOpen: !s.waOpen }),
+      openCart: () => this.setState({ screen: 'cart' }),
+      detailQty: s.detailQty,
+      incDetailQty: () => this.setState({ detailQty: s.detailQty + 1 }),
+      decDetailQty: () => this.setState({ detailQty: Math.max(1, s.detailQty - 1) }),
+      addSelectedToCart: () => this.addToCart(selectedProductRaw.id, s.detailQty),
+      goCategories: () => this.setState({ screen: 'category', filterCategory: 'Todas' }),
+      searchQuery: s.searchQuery,
+      hasSearchQuery: s.searchQuery.length > 0,
+      onSearchChange: (e) => this.setState({ searchQuery: e.target.value }),
+      onSearchKeyDown: (e) => { if (e.key === 'Enter') this.setState({ screen: 'category', filterCategory: 'Todas' }); },
+      clearSearch: () => this.setState({ searchQuery: '' }),
+      goBrands: () => this.setState({ screen: 'brands' }),
+      goContact: () => this.setState({ screen: 'contact' }),
+      backFromProduct: this.backFromProduct,
+      isMobileView: s.deviceMode === 'mobile',
+      isDesktopView: s.deviceMode === 'desktop',
+      setDeviceMobile: () => this.setState({ deviceMode: 'mobile' }),
+      setDeviceDesktop: () => this.setState({ deviceMode: 'desktop' }),
+      deviceMobileBorder: s.deviceMode === 'mobile' ? '#E30613' : '#ECEAE5', deviceMobileBg: s.deviceMode === 'mobile' ? '#E30613' : '#fff', deviceMobileColor: s.deviceMode === 'mobile' ? '#fff' : '#6b6b6d',
+      deviceDesktopBorder: s.deviceMode === 'desktop' ? '#E30613' : '#ECEAE5', deviceDesktopBg: s.deviceMode === 'desktop' ? '#E30613' : '#fff', deviceDesktopColor: s.deviceMode === 'desktop' ? '#fff' : '#6b6b6d',
+    };
+  }
+}
+
+</script>
+</body>
+</html>
